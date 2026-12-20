@@ -19,9 +19,9 @@ jobs:
         platform: [macos-latest, ubuntu-latest, windows-latest]
         python-version: ["3.9", "3.13", "pypy-3.10", "pypy-3.11"]
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
 
@@ -32,7 +32,7 @@ jobs:
         run: pytest --cov=neo --cov-branch
 
       - name: Upload coverage report
-        uses: codecov/codecov-action@v5
+        uses: codecov/codecov-action@v7
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           fail_ci_if_error: true

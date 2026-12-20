@@ -84,7 +84,7 @@ jobs:
             macos_target: "10.15"
 
           - name: Windows-Clang
-            os: windows-latest
+            os: windows-2022
             build_type: Release
             clang_version: latest
             cmake_exe: "cmake"
@@ -95,7 +95,7 @@ jobs:
             macos_target: ""
 
           - name: Windows-MSVC
-            os: windows-latest
+            os: windows-2022
             build_type: Release
             clang_version: ""
             cmake_exe: "cmake"

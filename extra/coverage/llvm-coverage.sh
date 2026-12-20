@@ -5,10 +5,10 @@ set -euxo pipefail
 BASE_DIR=$PWD
 BUILD_DIR=cmake-build-coverage-clang
 
-export CC="clang-20"
-export CXX="clang++-20"
+export CC="clang-23"
+export CXX="clang++-23"
 
-export CXXFLAGS="-march=native -stdlib=libc++ -fprofile-instr-generate -fcoverage-mapping"
+export CXXFLAGS="-march=native -fprofile-instr-generate -fcoverage-mapping"
 export CMAKE_BUILD_TYPE="Debug"
 export CMAKE_GENERATOR="Ninja"
 export LLVM_PROFILE_FILE="$BUILD_DIR/raw/%p-%m.profraw"
@@ -16,12 +16,12 @@ export LLVM_PROFILE_FILE="$BUILD_DIR/raw/%p-%m.profraw"
 rm -rf "$BUILD_DIR"
 mkdir -p "$BUILD_DIR/raw"
 
-cmake -S . -B "$BUILD_DIR" -D NEO_ENABLE_INTEL_IPP=ON -D NEO_ENABLE_INTEL_MKL=ON -D NEO_ENABLE_BENCHMARKS=OFF -D NEO_ENABLE_TOOLS=OFF -D NEO_ENABLE_PLUGIN=OFF
+cmake -S . -B "$BUILD_DIR" -D NEO_ENABLE_INTEL_IPP=OFF -D NEO_ENABLE_INTEL_MKL=OFF -D NEO_ENABLE_BENCHMARKS=OFF -D NEO_ENABLE_TOOLS=OFF -D NEO_ENABLE_PLUGIN=OFF
 cmake --build "$BUILD_DIR" --target all
 ctest --test-dir "$BUILD_DIR" --output-on-failure -j $(nproc)
 
-llvm-profdata-20 merge -sparse $BUILD_DIR/raw/*.profraw -o "$BUILD_DIR/combined.profdata"
-llvm-cov-20 show \
+llvm-profdata-23 merge -sparse $BUILD_DIR/raw/*.profraw -o "$BUILD_DIR/combined.profdata"
+llvm-cov-23 show \
   -object $BUILD_DIR/test/neo-tests \
   -instr-profile="$BUILD_DIR/combined.profdata" \
   -format=html \
@@ -31,7 +31,7 @@ llvm-cov-20 show \
   -ignore-filename-regex='(^/usr/|/catch2/|/_deps/)'
 
 
-llvm-cov-20 export \
+llvm-cov-23 export \
   -object $BUILD_DIR/test/neo-tests \
   -instr-profile="$BUILD_DIR/combined.profdata" \
   -format=lcov \

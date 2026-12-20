@@ -12,15 +12,17 @@
     #pragma clang diagnostic ignored "-Wmissing-variable-declarations"
     #pragma clang diagnostic ignored "-Wold-style-cast"
     #pragma clang diagnostic ignored "-Wreserved-identifier"
-    #pragma clang diagnostic ignored "-Wshadow-header"
     #pragma clang diagnostic ignored "-Wshadow"
     #pragma clang diagnostic ignored "-Wsign-compare"
+    #ifdef _WIN32
+        #pragma clang diagnostic ignored "-Wshadow-header"
+    #endif
 #elifdef __GNUC__
     #pragma GCC diagnostic push
     #pragma GCC diagnostic ignored "-Wextra-semi"
     #pragma GCC diagnostic ignored "-Wshadow"
     #pragma GCC diagnostic ignored "-Wsign-compare"
-#elif defined(_MSC_VER)
+#elifdef _MSC_VER
     #pragma warning(push)
     #pragma warning(disable: 4127)  // conditional expression is constant
     #pragma warning(disable: 4702)  // unreachable code

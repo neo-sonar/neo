@@ -18,7 +18,7 @@ namespace neo::fft {
 /// \ingroup neo-fft
 struct bitrevorder_plan
 {
-    explicit bitrevorder_plan(std::size_t order) : _table{make(std::size_t(1) << order)} {}
+    explicit bitrevorder_plan(std::size_t order) : _table{make(1zu << order)} {}
 
     template<inout_vector Vec>
         requires complex<value_type_t<Vec>>
@@ -66,9 +66,9 @@ private:
     {
         auto const order = bit_log2(size);
         auto table       = std::vector<std::uint32_t>(size, 0);
-        for (auto i = std::uint32_t(0); i < size; ++i) {
-            for (auto j = std::uint32_t(0); j < order; ++j) {
-                table[i] |= ((i >> j) & std::uint32_t(1)) << (order - std::uint32_t(1) - j);
+        for (auto i = std::uint32_t{0}; i < size; ++i) {
+            for (auto j = std::uint32_t{0}; j < order; ++j) {
+                table[i] |= ((i >> j) & std::uint32_t{1}) << (order - std::uint32_t{1} - j);
             }
         }
         return table;

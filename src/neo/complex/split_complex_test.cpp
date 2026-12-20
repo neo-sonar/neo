@@ -8,7 +8,7 @@ TEMPLATE_TEST_CASE("neo/complex: split_complex", "", float, double)
 {
     using Float = TestType;
 
-    auto const size = std::size_t(42);
+    auto const size = 42zu;
 
     auto buffer = stdex::mdarray<Float, stdex::dextents<size_t, 2>>{2, size};
     auto split  = neo::split_complex{

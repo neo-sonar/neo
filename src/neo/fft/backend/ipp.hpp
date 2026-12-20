@@ -96,7 +96,7 @@ template<typename Setup>
 {
     static constexpr auto hint = ippAlgHintNone;
 
-    auto const len = static_cast<int>(size_t(1) << order);
+    auto const len = static_cast<int>(static_cast<size_t>(1) << order);
 
     int spec_size = 0;
     int init_size = 0;

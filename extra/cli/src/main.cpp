@@ -30,7 +30,7 @@ convolve(neo::audio_buffer<float> const& signal, neo::audio_buffer<float> const&
     auto const partitions = conv::uniform_partition(impulse_copy.to_mdspan(), static_cast<size_t>(block_size));
 
     auto output       = neo::audio_buffer<float>{signal.extent(0), signal.extent(1)};
-    auto block_buffer = stdex::mdarray<float, stdex::dextents<size_t, 1>>(size_t(block_size));
+    auto block_buffer = stdex::mdarray<float, stdex::dextents<size_t, 1>>(static_cast<size_t>(block_size));
 
     for (auto channel{0}; std::cmp_less(channel, signal.extent(0)); ++channel) {
         auto convolver  = Convolver{};
@@ -57,7 +57,7 @@ convolve(neo::audio_buffer<float> const& signal, neo::audio_buffer<float> const&
 
 auto main(int argc, char** argv) -> int
 {
-    auto const args = std::span<char const* const>{argv, size_t(argc)};
+    auto const args = std::span<char const* const>{argv, static_cast<size_t>(argc)};
 
     if (args.size() != 4) {
         std::printf("Usage: ./neo_convolver path/to/signal.wav path/to/filter.wav path/to/output.wav\n");
@@ -71,11 +71,19 @@ auto main(int argc, char** argv) -> int
     auto const block_size            = 8192 * 4;
 
     if (signal.extent(0) != filter.extent(0)) {
-        std::printf("Channel mismatch: signal = %d filter = %d\n", int(signal.extent(0)), int(filter.extent(0)));
+        std::printf(
+            "Channel mismatch: signal = %d filter = %d\n",
+            static_cast<int>(signal.extent(0)),
+            static_cast<int>(filter.extent(0))
+        );
         return EXIT_FAILURE;
     }
     if (not neo::float_equality::exact(signal_sr, filter_sr)) {
-        std::printf("Sample-rate mismatch: signal = %d filter = %d\n", int(signal_sr), int(filter_sr));
+        std::printf(
+            "Sample-rate mismatch: signal = %d filter = %d\n",
+            static_cast<int>(signal_sr),
+            static_cast<int>(filter_sr)
+        );
         return EXIT_FAILURE;
     }
 

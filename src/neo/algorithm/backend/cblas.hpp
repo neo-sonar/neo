@@ -22,9 +22,9 @@
 #ifdef NEO_HAS_CBLAS
 namespace neo::cblas {
 
-    #if defined(NEO_HAS_APPLE_ACCELERATE)
+    #ifdef NEO_HAS_APPLE_ACCELERATE
 using size_type = long;
-    #elif defined(NEO_HAS_INTEL_MKL)
+    #elifdef NEO_HAS_INTEL_MKL
 using size_type = MKL_INT;
     #endif
 

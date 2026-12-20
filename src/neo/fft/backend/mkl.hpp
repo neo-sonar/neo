@@ -9,7 +9,7 @@
 #include <neo/container/mdspan.hpp>
 #include <neo/fft/direction.hpp>
 
-#if defined(__clang__)
+#ifdef __clang__
     #pragma clang diagnostic push
     #pragma clang diagnostic ignored "-Wdisabled-macro-expansion"
 #endif
@@ -82,7 +82,7 @@ private:
     [[nodiscard]] static auto make(size_type order)
     {
         if (order > max_order()) {
-            throw std::runtime_error{"mkl: unsupported order '" + std::to_string(int(order)) + "'"};
+            throw std::runtime_error{"mkl: unsupported order '" + std::to_string(static_cast<int>(order)) + "'"};
         }
 
         static constexpr auto const precision  = std::same_as<real_type, float> ? DFTI_SINGLE : DFTI_DOUBLE;
@@ -106,6 +106,6 @@ private:
 
 }  // namespace neo::fft
 
-#if defined(__clang__)
+#ifdef __clang__
     #pragma clang diagnostic pop
 #endif

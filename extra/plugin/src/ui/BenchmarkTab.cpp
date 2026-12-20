@@ -351,7 +351,7 @@ auto BenchmarkTab::runWeightingTests() -> void
 
     auto const total = static_cast<double>(_partitions.size());
     auto const line  = juce::String(static_cast<double>(count) / total * 100.0, 2) + "% " + juce::String(threshold, 1)
-                    + "dB " + _weighting.getValue().toString() + "\n";
+                     + "dB " + _weighting.getValue().toString() + "\n";
 
     _fileInfo.moveCaretToEnd(false);
     _fileInfo.insertTextAtCaret(line);
@@ -521,7 +521,7 @@ auto BenchmarkTab::runSparseQualityTests() -> void
         auto const range = juce::jmap(static_cast<double>(i), 1.0, 180.0, 1.0, 90.0);
         auto const rmse  = calculateErrorsForDynamicRange(static_cast<float>(range));
         auto const text  = "SPARSE-QUALITY(" + juce::String{range} + "): rmse = " + juce::String{rmse, 7}
-                        + " rmse(dB) = " + juce::String{amplitude_to_db(rmse)} + "\n";
+                         + " rmse(dB) = " + juce::String{amplitude_to_db(rmse)} + "\n";
 
         juce::MessageManager::callAsync([this, text] { _fileInfo.insertTextAtCaret(text); });
     }

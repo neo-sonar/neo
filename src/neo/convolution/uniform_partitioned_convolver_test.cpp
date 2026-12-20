@@ -22,8 +22,7 @@ constexpr auto is_sparse_convolver = false;
 
 template<typename Complex, typename Overlap, typename Fdl>
 constexpr auto is_sparse_convolver<
-    neo::convolution::uniform_partitioned_convolver<Overlap, Fdl, neo::convolution::sparse_filter<Complex>>>
-    = true;
+    neo::convolution::uniform_partitioned_convolver<Overlap, Fdl, neo::convolution::sparse_filter<Complex>>> = true;
 
 }  // namespace
 

@@ -4,7 +4,7 @@
 
 #include <neo/type_traits/value_type_t.hpp>
 
-#if defined(__clang__)
+#ifdef __clang__
     #pragma clang diagnostic push
     #pragma clang diagnostic ignored "-Wdisabled-macro-expansion"
     #pragma clang diagnostic ignored "-Wextra-semi"
@@ -14,7 +14,7 @@
     #pragma clang diagnostic ignored "-Wreserved-identifier"
     #pragma clang diagnostic ignored "-Wshadow"
     #pragma clang diagnostic ignored "-Wsign-compare"
-#elif defined(__GNUC__)
+#elifdef __GNUC__
     #pragma GCC diagnostic push
     #pragma GCC diagnostic ignored "-Wextra-semi"
     #pragma GCC diagnostic ignored "-Wshadow"
@@ -27,9 +27,9 @@
 #include <mdspan/mdarray.hpp>
 #include <mdspan/mdspan.hpp>
 
-#if defined(__clang__)
+#ifdef __clang__
     #pragma clang diagnostic pop
-#elif defined(__GNUC__)
+#elifdef __GNUC__
     #pragma GCC diagnostic pop
 #elif defined(_MSC_VER)
     #pragma warning(pop)

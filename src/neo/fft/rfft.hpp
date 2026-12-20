@@ -12,7 +12,7 @@
 
 namespace neo::fft {
 
-#if defined(NEO_HAS_INTEL_IPP)
+#ifdef NEO_HAS_INTEL_IPP
 /// \ingroup neo-fft
 template<std::floating_point Float, typename Complex = std::complex<Float>>
 using rfft_plan = intel_ipp_rfft_plan<Float, Complex>;

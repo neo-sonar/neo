@@ -12,7 +12,7 @@
 
 namespace conv = neo::convolution;
 
-#if defined(NEO_HAS_BUILTIN_FLOAT16)
+#ifdef NEO_HAS_BUILTIN_FLOAT16
 template<neo::complex Complex>
 using split_upola_convolver_f16 = conv::uniform_partitioned_convolver<
     conv::overlap_add<Complex>,
@@ -121,7 +121,7 @@ auto main(int argc, char** argv) -> int
         );
     }
 
-#if defined(NEO_HAS_BUILTIN_FLOAT16)
+#ifdef NEO_HAS_BUILTIN_FLOAT16
     {
         auto const start   = std::chrono::system_clock::now();
         auto output        = convolve<split_upola_convolver_f16<std::complex<float>>>(signal, filter, block_size);

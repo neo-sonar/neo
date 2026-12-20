@@ -14,7 +14,7 @@ namespace neo {
 template<typename Scalar, inout_object InOutObj>
 constexpr auto scale(Scalar alpha, InOutObj obj) -> void
 {
-#if defined(NEO_HAS_CBLAS)
+#ifdef NEO_HAS_CBLAS
     if constexpr (always_vectorizable<InOutObj>) {
         auto const n      = obj.extent(0);
         auto const stride = obj.stride(0);

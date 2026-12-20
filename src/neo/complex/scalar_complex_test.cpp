@@ -103,7 +103,7 @@ TEMPLATE_TEST_CASE("neo/complex: scalar_complex", "", float, double)
     test_floating_point<TestType>(TestType(0.00001));
 }
 
-#if defined(NEO_HAS_BUILTIN_FLOAT16)
+#ifdef NEO_HAS_BUILTIN_FLOAT16
 TEMPLATE_TEST_CASE("neo/complex: scalar_complex", "", _Float16) { test_floating_point<TestType>(TestType(0.01)); }
 #endif
 

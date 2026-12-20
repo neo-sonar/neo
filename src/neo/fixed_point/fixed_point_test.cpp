@@ -494,7 +494,7 @@ TEMPLATE_TEST_CASE("neo/fixed_point: batch", "", neo::q7x16, neo::q15x8)
 
 #endif
 
-#if defined(NEO_HAS_ISA_AVX2)
+#ifdef NEO_HAS_ISA_AVX2
 
 TEMPLATE_TEST_CASE("neo/fixed_point: batch", "", neo::q7x32, neo::q15x16)
 {
@@ -505,7 +505,7 @@ TEMPLATE_TEST_CASE("neo/fixed_point: batch", "", neo::q7x32, neo::q15x16)
 
 #endif
 
-#if defined(NEO_HAS_ISA_AVX512BW)
+#ifdef NEO_HAS_ISA_AVX512BW
 
 TEMPLATE_TEST_CASE("neo/fixed_point: batch", "", neo::q7x64, neo::q15x32)
 {

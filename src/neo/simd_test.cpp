@@ -7,7 +7,7 @@
 
 #include <array>
 
-#if defined(__clang__)
+#ifdef __clang__
     #pragma clang diagnostic push
     #pragma clang diagnostic ignored "-Wunused-template"
 #endif
@@ -38,11 +38,11 @@ static auto test()
     test(std::multiplies{}, Float(1), Float(2), Float(2));
 }
 
-#if defined(__clang__)
+#ifdef __clang__
     #pragma clang diagnostic pop
 #endif
 
-#if defined(NEO_HAS_ISA_SSE2)
+#ifdef NEO_HAS_ISA_SSE2
 TEMPLATE_TEST_CASE("neo/simd: batch", "", neo::float32x, neo::float64x) { test<TestType>(); }
 #endif
 
@@ -50,14 +50,14 @@ TEMPLATE_TEST_CASE("neo/simd: batch", "", neo::float32x, neo::float64x) { test<T
 TEMPLATE_TEST_CASE("neo/simd: batch", "", neo::float16x8, neo::float16x16) { test<TestType>(); }
 #endif
 
-#if defined(NEO_HAS_ISA_SSE2)
+#ifdef NEO_HAS_ISA_SSE2
 TEMPLATE_TEST_CASE("neo/simd: batch", "", neo::float32x4, neo::float64x2) { test<TestType>(); }
 #endif
 
-#if defined(NEO_HAS_ISA_AVX)
+#ifdef NEO_HAS_ISA_AVX
 TEMPLATE_TEST_CASE("neo/simd: batch", "", neo::float32x8, neo::float64x4) { test<TestType>(); }
 #endif
 
-#if defined(NEO_HAS_ISA_AVX512F)
+#ifdef NEO_HAS_ISA_AVX512F
 TEMPLATE_TEST_CASE("neo/simd: batch", "", neo::float32x16, neo::float64x8) { test<TestType>(); }
 #endif

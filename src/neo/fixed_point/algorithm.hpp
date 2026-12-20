@@ -81,15 +81,15 @@ auto multiply(
 
     // NOLINTBEGIN(bugprone-branch-clone)
     if constexpr (std::same_as<Int, std::int8_t>) {
-#if defined(NEO_HAS_ISA_SSE41)
+#ifdef NEO_HAS_ISA_SSE41
         simd::apply_kernel<Int>(lhs, rhs, out, std::multiplies{}, detail::mul_kernel_s8<FractionalBits>);
         return;
 #endif
     } else if constexpr (std::same_as<Int, std::int16_t>) {
-#if defined(NEO_HAS_ISA_SSE41)
+#ifdef NEO_HAS_ISA_SSE41
         simd::apply_kernel<Int>(lhs, rhs, out, std::multiplies{}, detail::mul_kernel_s16<FractionalBits>);
         return;
-#elif defined(NEO_HAS_ISA_NEON)
+#elifdef NEO_HAS_ISA_NEON
         if constexpr (std::same_as<Int, std::int16_t> && FractionalBits == 15) {
             simd::apply_kernel<Int>(lhs, rhs, out, std::multiplies{}, detail::mul_kernel_s16);
             return;

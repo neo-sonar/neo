@@ -6,7 +6,7 @@
 #include <neo/container/mdspan.hpp>
 #include <neo/fft/fft.hpp>
 
-#if defined(NEO_HAS_INTEL_IPP)
+#ifdef NEO_HAS_INTEL_IPP
     #include <neo/fft/backend/ipp.hpp>
 #endif
 

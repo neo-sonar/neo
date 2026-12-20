@@ -100,7 +100,7 @@ TEMPLATE_TEST_CASE("neo/fft: fallback_dft_plan", "", std::complex<float>, std::c
     test_dft_plan<neo::fft::fallback_dft_plan<TestType>>();
 }
 
-#if defined(NEO_HAS_INTEL_IPP)
+#ifdef NEO_HAS_INTEL_IPP
 TEMPLATE_TEST_CASE("neo/fft: intel_ipp_dft_plan", "", std::complex<float>, std::complex<double>)
 {
     test_dft_plan<neo::fft::intel_ipp_dft_plan<TestType>>();

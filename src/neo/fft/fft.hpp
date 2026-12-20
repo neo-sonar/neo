@@ -19,29 +19,29 @@
 #include <neo/fft/reference/c2c_stockham_dif8_plan.hpp>
 #include <neo/fft/reference/c2c_stockham_dit4_plan.hpp>
 
-#if defined(NEO_HAS_APPLE_ACCELERATE)
+#ifdef NEO_HAS_APPLE_ACCELERATE
     #include <neo/fft/backend/vdsp.hpp>
 #endif
 
-#if defined(NEO_HAS_INTEL_IPP)
+#ifdef NEO_HAS_INTEL_IPP
     #include <neo/fft/backend/ipp.hpp>
 #endif
 
-#if defined(NEO_HAS_INTEL_MKL)
+#ifdef NEO_HAS_INTEL_MKL
     #include <neo/fft/backend/mkl.hpp>
 #endif
 
 namespace neo::fft {
 
-#if defined(NEO_HAS_APPLE_ACCELERATE)
+#ifdef NEO_HAS_APPLE_ACCELERATE
 /// \ingroup neo-fft
 template<complex Complex>
 using fft_plan = apple_vdsp_fft_plan<Complex>;
-#elif defined(NEO_HAS_INTEL_IPP)
+#elifdef NEO_HAS_INTEL_IPP
 /// \ingroup neo-fft
 template<complex Complex>
 using fft_plan = intel_ipp_fft_plan<Complex>;
-#elif defined(NEO_HAS_INTEL_MKL)
+#elifdef NEO_HAS_INTEL_MKL
 /// \ingroup neo-fft
 template<complex Complex>
 using fft_plan = intel_mkl_fft_plan<Complex>;

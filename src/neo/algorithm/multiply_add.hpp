@@ -9,11 +9,11 @@
 #include <neo/container/mdspan.hpp>
 #include <neo/simd/native.hpp>
 
-#if defined(NEO_HAS_APPLE_ACCELERATE)
+#ifdef NEO_HAS_APPLE_ACCELERATE
     #include <Accelerate/Accelerate.h>
 #endif
 
-#if defined(NEO_HAS_XSIMD)
+#ifdef NEO_HAS_XSIMD
     #include <neo/config/xsimd.hpp>
 #endif
 
@@ -76,7 +76,7 @@ auto multiply_add(
 
 }  // namespace detail
 
-#if defined(NEO_HAS_APPLE_ACCELERATE)
+#ifdef NEO_HAS_APPLE_ACCELERATE
     #define NEO_HAS_SIMD_SPLIT_COMPLEX_MULTIPLY_ADD
 
 template<std::floating_point Float>
@@ -203,7 +203,7 @@ auto multiply_add(
 
 #endif
 
-#if defined(NEO_HAS_XSIMD)
+#ifdef NEO_HAS_XSIMD
 template<std::floating_point Float>
     requires(not std::same_as<Float, long double>)
 auto multiply_add(
@@ -232,7 +232,7 @@ auto multiply_add(
     }
 }
 
-    #if not defined(NEO_HAS_SIMD_SPLIT_COMPLEX_MULTIPLY_ADD)
+    #ifndef NEO_HAS_SIMD_SPLIT_COMPLEX_MULTIPLY_ADD
 template<std::floating_point Float>
     requires(not std::same_as<Float, long double>)
 auto multiply_add(
@@ -291,7 +291,7 @@ constexpr auto multiply_add(VecX x, VecY y, VecZ z, VecOut out) noexcept -> void
 {
     assert(detail::extents_equal(x, y, z, out));
 
-#if defined(NEO_HAS_XSIMD)
+#ifdef NEO_HAS_XSIMD
     if constexpr (always_vectorizable<VecX, VecY, VecZ, VecOut>) {
         auto x_ptr   = x.data_handle();
         auto y_ptr   = y.data_handle();

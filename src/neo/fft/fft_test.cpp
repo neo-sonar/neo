@@ -9,7 +9,7 @@
 #include <neo/simd.hpp>
 #include <neo/testing/testing.hpp>
 
-#if defined(NEO_HAS_XSIMD)
+#ifdef NEO_HAS_XSIMD
     #include <neo/config/xsimd.hpp>
 #endif
 
@@ -110,7 +110,7 @@ auto test_fft_plan()
     }
 
 // Bug in Kokkos::layout_stride no_unique_address_emulation
-#if not defined(NEO_PLATFORM_WINDOWS)
+#ifndef NEO_PLATFORM_WINDOWS
     SECTION("inplace strided")
     {
         auto buf = stdex::mdarray<Complex, stdex::dextents<size_t, 2>, stdex::layout_left>{2, plan.size()};
@@ -213,7 +213,7 @@ auto test_complex_batch_roundtrip_fft()
 
 }  // namespace
 
-#if defined(NEO_HAS_APPLE_ACCELERATE)
+#ifdef NEO_HAS_APPLE_ACCELERATE
 TEMPLATE_TEST_CASE(
     "neo/fft: apple_vdsp_fft_plan",
     "",
@@ -227,7 +227,7 @@ TEMPLATE_TEST_CASE(
 }
 #endif
 
-#if defined(NEO_HAS_INTEL_IPP)
+#ifdef NEO_HAS_INTEL_IPP
 TEMPLATE_TEST_CASE(
     "neo/fft: intel_ipp_fft_plan",
     "",
@@ -241,7 +241,7 @@ TEMPLATE_TEST_CASE(
 }
 #endif
 
-#if defined(NEO_HAS_INTEL_MKL)
+#ifdef NEO_HAS_INTEL_MKL
 TEMPLATE_TEST_CASE(
     "neo/fft: intel_mkl_fft_plan",
     "",
@@ -270,7 +270,7 @@ TEMPLATE_PRODUCT_TEST_CASE(
     test_fft_plan<typename TestType::plan_type>();
 }
 
-#if defined(NEO_HAS_XSIMD)
+#ifdef NEO_HAS_XSIMD
 TEMPLATE_PRODUCT_TEST_CASE(
     "neo/fft: c2c_dit2_plan",
     "",

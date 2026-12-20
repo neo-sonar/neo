@@ -2,7 +2,7 @@
 
 #include "rfft.hpp"
 
-#if defined(NEO_HAS_INTEL_IPP)
+#ifdef NEO_HAS_INTEL_IPP
     #include <neo/fft/backend/ipp.hpp>
 #endif
 
@@ -86,7 +86,7 @@ TEMPLATE_PRODUCT_TEST_CASE(
     test_rfft<typename TestType::plan_type>();
 }
 
-#if defined(NEO_HAS_INTEL_IPP)
+#ifdef NEO_HAS_INTEL_IPP
 TEMPLATE_TEST_CASE("neo/fft: intel_ipp_rfft_plan", "", float, double)
 {
     test_rfft<neo::fft::intel_ipp_rfft_plan<TestType>>();

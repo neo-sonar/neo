@@ -8,7 +8,7 @@
     #define NEO_COMPILER_MSVC
 #elif defined(__GNUC__) and not defined(__clang__)
     #define NEO_COMPILER_GCC
-#elif defined(__clang__)
+#elifdef __clang__
     #define NEO_COMPILER_CLANG
 #else
     #define NEO_COMPILER_UNKOWN
@@ -30,23 +30,23 @@
     #define NEO_HAS_ISA_SSE41
 #endif
 
-#if defined(__AVX__)
+#ifdef __AVX__
     #define NEO_HAS_ISA_AVX
 #endif
 
-#if defined(__F16C__)
+#ifdef __F16C__
     #define NEO_HAS_ISA_F16C
 #endif
 
-#if defined(__AVX2__)
+#ifdef __AVX2__
     #define NEO_HAS_ISA_AVX2
 #endif
 
-#if defined(__AVX512F__)
+#ifdef __AVX512F__
     #define NEO_HAS_ISA_AVX512F
 #endif
 
-#if defined(__AVX512BW__)
+#ifdef __AVX512BW__
     #define NEO_HAS_ISA_AVX512BW
 #endif
 
@@ -54,27 +54,27 @@
     #define NEO_PLATFORM_LINUX
 #endif
 
-#if defined(__ANDROID__)
+#ifdef __ANDROID__
     #define NEO_PLATFORM_ANDROID
 #endif
 
-#if defined(__FreeBSD__)
+#ifdef __FreeBSD__
     #define NEO_PLATFORM_FREEBSD
 #endif
 
-#if defined(__OpenBSD__)
+#ifdef __OpenBSD__
     #define NEO_PLATFORM_OPENBSD
 #endif
 
-#if defined(_WIN32)
+#ifdef _WIN32
     #define NEO_PLATFORM_WINDOWS
 #endif
 
-#if defined(__EMSCRIPTEN__)
+#ifdef __EMSCRIPTEN__
     #define NEO_PLATFORM_EMSCRIPTEN
 #endif
 
-#if defined(__APPLE__)
+#ifdef __APPLE__
     #if not defined(CF_EXCLUDE_CSTD_HEADERS)
         #define CF_EXCLUDE_CSTD_HEADERS
         #define NEO_CF_EXCLUDE_CSTD_HEADERS_WAS_NOT_DEFINED
@@ -93,9 +93,9 @@
     #endif
 #endif
 
-#if defined(NEO_PLATFORM_APPLE)
+#ifdef NEO_PLATFORM_APPLE
     #define NEO_HAS_BUILTIN_FLOAT16
-#elif defined(NEO_PLATFORM_EMSCRIPTEN)
+#elifdef NEO_PLATFORM_EMSCRIPTEN
 // #define NEO_HAS_BUILTIN_FLOAT16
 #elif defined(NEO_HAS_ISA_SSE41) and defined(NEO_COMPILER_CLANG)
     #define NEO_HAS_BUILTIN_FLOAT16
@@ -103,13 +103,13 @@
 
 #if defined(__GNUC__) or defined(__clang__)
     #define NEO_ALWAYS_INLINE __attribute__((always_inline)) inline
-#elif defined(_MSC_VER)
+#elifdef _MSC_VER
     #define NEO_ALWAYS_INLINE __forceinline
 #else
     #define NEO_ALWAYS_INLINE inline
 #endif
 
-#if defined(_MSC_VER)
+#ifdef _MSC_VER
     #define NEO_RESTRICT __restrict
 #elif defined(__GNUC__) or defined(__clang__)
     #define NEO_RESTRICT __restrict__

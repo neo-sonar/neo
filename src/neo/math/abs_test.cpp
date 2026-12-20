@@ -58,6 +58,7 @@ TEMPLATE_TEST_CASE("neo/math: abs", "", neo::complex64, neo::complex128)
     REQUIRE(neo::math::conj(Complex{1, 2}).imag() == Catch::Approx(-2));
 }
 
+namespace {
 namespace ns {
 
 struct complex
@@ -70,6 +71,7 @@ struct complex
 };
 
 }  // namespace ns
+}  // namespace
 
 TEMPLATE_TEST_CASE("neo/math: abs", "", ns::complex)
 {

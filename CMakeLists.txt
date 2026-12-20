@@ -34,7 +34,7 @@ enable_testing()
 include(FetchContent)
 include(cmake/compiler_warnings.cmake)
 
-FetchContent_Declare(mdspan GIT_REPOSITORY "https://github.com/kokkos/mdspan" GIT_TAG "stable" GIT_SHALLOW TRUE)
+FetchContent_Declare(mdspan GIT_REPOSITORY "https://github.com/kokkos/mdspan" GIT_TAG "5.3.0" GIT_SHALLOW TRUE)
 FetchContent_MakeAvailable(mdspan)
 
 if(NEO_ENABLE_INTEL_MKL)

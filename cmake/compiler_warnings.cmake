@@ -41,12 +41,19 @@ elseif(CMAKE_CXX_COMPILER_ID MATCHES "AppleClang|Clang")
     target_compile_options(neosonar.compiler_warnings
         INTERFACE
             "-Weverything"
+            "-Wno-unknown-warning-option"
 
             "-Wno-c++20-compat"
             "-Wno-c++98-compat-pedantic"
+            "-Wno-c2y-extensions"
             "-Wno-ctad-maybe-unsupported"
             "-Wno-double-promotion"
             "-Wno-float-equal"
+            "-Wno-lifetime-safety-cross-tu-suggestions"
+            "-Wno-lifetime-safety-experimental-field-origin-escape"
+            "-Wno-lifetime-safety-experimental-invalidation"
+            "-Wno-lifetime-safety-intra-tu-suggestions"
+            "-Wno-lifetime-safety-invalidation"
             "-Wno-padded"
             "-Wno-switch-default"
             "-Wno-switch-enum"

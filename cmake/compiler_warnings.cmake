@@ -44,6 +44,7 @@ elseif(CMAKE_CXX_COMPILER_ID MATCHES "AppleClang|Clang")
             "-Wno-unknown-warning-option"
 
             "-Wno-c++20-compat"
+            "-Wno-c++98-compat-extra-semi"
             "-Wno-c++98-compat-pedantic"
             "-Wno-c2y-extensions"
             "-Wno-ctad-maybe-unsupported"

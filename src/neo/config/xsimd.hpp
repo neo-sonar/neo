@@ -6,6 +6,7 @@
 
 #if defined(__clang__)
     #pragma clang diagnostic push
+    #pragma clang diagnostic ignored "-Wc++98-compat-extra-semi"
     #pragma clang diagnostic ignored "-Wcast-align"
     #pragma clang diagnostic ignored "-Wcast-qual"
     #pragma clang diagnostic ignored "-Wdeprecated"

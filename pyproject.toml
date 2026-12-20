@@ -28,9 +28,9 @@ Issues = "https://github.com/neo-sonar/neo/issues"
 test = ["pytest", "pytest-cov"]
 
 [tool.scikit-build]
-cmake.minimum-version = "3.23"
+cmake.version = ">=3.26"
 cmake.source-dir = "."
-cmake.targets = ["_neo"]
+build.targets = ["_neo"]
 wheel.packages = ["extra/python/src/neo"]
 wheel.expand-macos-universal-tags = true
 

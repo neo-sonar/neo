@@ -6,6 +6,7 @@ Checks:
   - -bugprone-exception-escape
   - -bugprone-macro-parentheses
   - -bugprone-signed-char-misuse
+  - -bugprone-throwing-static-initialization
   - -bugprone-unchecked-optional-access
 
   - cert-*
@@ -22,20 +23,23 @@ Checks:
   - cppcoreguidelines-*
   - -cppcoreguidelines-avoid-non-const-global-variables
   - -cppcoreguidelines-macro-usage
+  - -cppcoreguidelines-pro-bounds-avoid-unchecked-container-access
   - -cppcoreguidelines-pro-bounds-constant-array-index
   - -cppcoreguidelines-pro-bounds-pointer-arithmetic
   - -cppcoreguidelines-pro-type-reinterpret-cast
 
   - hicpp-*
   - -hicpp-explicit-conversions
-  - -hicpp-signed-bitwise
 
   - misc-*
+  - -misc-const-correctness
   - -misc-include-cleaner
   - -misc-no-recursion
   - -misc-use-anonymous-namespace
 
   - modernize-*
+  - -modernize-use-trailing-return-type
+
   - performance-*
   - -performance-enum-size
 
@@ -45,9 +49,13 @@ Checks:
   - -readability-identifier-length
   - -readability-math-missing-parentheses
   - -readability-qualified-auto
+  - -readability-redundant-typename
+  - -readability-use-concise-preprocessor-directives
 
   - -*-avoid-c-arrays
+  - -*-explicit-constructor
   - -*-magic-numbers
+  - -*-signed-bitwise
   - -*-uppercase-literal-suffix
   - -*-vararg
 

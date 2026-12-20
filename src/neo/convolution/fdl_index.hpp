@@ -25,9 +25,9 @@ struct fdl_index
     {
         copy_callback(_write_pos);
 
-        for (IndexType segment{0}; segment < _num_segments; ++segment) {
-            auto const filter_index = static_cast<IndexType>((_write_pos + _num_segments - segment) % _num_segments);
-            callback(segment, filter_index);
+        for (IndexType segment_idx{0}; segment_idx < _num_segments; ++segment_idx) {
+            auto const filter_idx = static_cast<IndexType>((_write_pos + _num_segments - segment_idx) % _num_segments);
+            callback(segment_idx, filter_idx);
         }
 
         if (++_write_pos; _write_pos >= _num_segments) {

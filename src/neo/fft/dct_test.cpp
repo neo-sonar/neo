@@ -22,7 +22,7 @@ TEMPLATE_PRODUCT_TEST_CASE("neo/fft: dct2_plan", "", (neo::fft::fallback_dct2_pl
 
     SECTION("python: scipy.fft.dct(x, type=2)")
     {
-        auto plan = Plan{neo::fft::from_order, size_t{3}};
+        auto plan = Plan{neo::fft::from_order, 3zu};
         auto x    = std::array<Float, 8>{1, 2, 3, 4, 5, 6, 7, 8};
         plan(stdex::mdspan{x.data(), stdex::extents{x.size()}});
 

@@ -75,14 +75,14 @@ auto test_split_fft_plan() -> void
 
 }  // namespace
 
-#if defined(NEO_HAS_INTEL_IPP)
+#ifdef NEO_HAS_INTEL_IPP
 TEMPLATE_TEST_CASE("neo/fft: intel_ipp_split_fft_plan", "", float, double)
 {
     test_split_fft_plan<neo::fft::intel_ipp_split_fft_plan<TestType>>();
 }
 #endif
 
-#if defined(NEO_HAS_APPLE_ACCELERATE)
+#ifdef NEO_HAS_APPLE_ACCELERATE
 TEMPLATE_TEST_CASE("neo/fft: apple_vdsp_split_fft_plan", "", float, double)
 {
     test_split_fft_plan<neo::fft::apple_vdsp_split_fft_plan<TestType>>();

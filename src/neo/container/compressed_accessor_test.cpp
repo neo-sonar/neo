@@ -35,10 +35,10 @@ TEMPLATE_TEST_CASE("neo/container: compressed_accessor", "", std::int8_t, std::i
     auto raw  = raw_mdspan{buf.data()};
     auto real = real_mdspan{raw.data_handle(), raw.mapping(), real_accessor(raw.accessor())};
 
-    raw(0, 0) = static_cast<Int>(std::lround(Float(0.0) * scale));
-    raw(0, 1) = static_cast<Int>(std::lround(Float(0.1) * scale));
-    raw(0, 2) = static_cast<Int>(std::lround(Float(0.2) * scale));
-    raw(0, 3) = static_cast<Int>(std::lround(Float(0.3) * scale));
+    raw(0, 0) = static_cast<Int>(std::lround(static_cast<Float>(0.0) * scale));
+    raw(0, 1) = static_cast<Int>(std::lround(static_cast<Float>(0.1) * scale));
+    raw(0, 2) = static_cast<Int>(std::lround(static_cast<Float>(0.2) * scale));
+    raw(0, 3) = static_cast<Int>(std::lround(static_cast<Float>(0.3) * scale));
 
     REQUIRE_THAT(real(0, 0), Catch::Matchers::WithinAbs(0.0, tolerance));
     REQUIRE_THAT(real(0, 1), Catch::Matchers::WithinAbs(0.1, tolerance));
@@ -46,10 +46,10 @@ TEMPLATE_TEST_CASE("neo/container: compressed_accessor", "", std::int8_t, std::i
     REQUIRE_THAT(real(0, 3), Catch::Matchers::WithinAbs(0.3, tolerance));
 
     auto other  = stdex::mdarray<Float, extents, layout>{};
-    other(0, 0) = Float(0.5);
-    other(0, 1) = Float(0.5);
-    other(0, 2) = Float(0.5);
-    other(0, 3) = Float(0.5);
+    other(0, 0) = static_cast<Float>(0.5);
+    other(0, 1) = static_cast<Float>(0.5);
+    other(0, 2) = static_cast<Float>(0.5);
+    other(0, 3) = static_cast<Float>(0.5);
 
     neo::add(real, other.to_mdspan(), other.to_mdspan());
     REQUIRE_THAT(other(0, 0), Catch::Matchers::WithinAbs(0.0 + 0.5, tolerance));
@@ -86,10 +86,10 @@ TEMPLATE_PRODUCT_TEST_CASE("neo/container: compressed_accessor", "", (neo::scala
     auto raw  = raw_mdspan{buf.data()};
     auto real = real_mdspan{raw.data_handle(), raw.mapping(), real_accessor(raw.accessor())};
 
-    raw(0, 0) = CompressedComplex{static_cast<Int>(std::lround(Float(0.0) * scale))};
-    raw(0, 1) = CompressedComplex{static_cast<Int>(std::lround(Float(0.1) * scale))};
-    raw(0, 2) = CompressedComplex{static_cast<Int>(std::lround(Float(0.2) * scale))};
-    raw(0, 3) = CompressedComplex{static_cast<Int>(std::lround(Float(0.3) * scale))};
+    raw(0, 0) = CompressedComplex{static_cast<Int>(std::lround(static_cast<Float>(0.0) * scale))};
+    raw(0, 1) = CompressedComplex{static_cast<Int>(std::lround(static_cast<Float>(0.1) * scale))};
+    raw(0, 2) = CompressedComplex{static_cast<Int>(std::lround(static_cast<Float>(0.2) * scale))};
+    raw(0, 3) = CompressedComplex{static_cast<Int>(std::lround(static_cast<Float>(0.3) * scale))};
 
     REQUIRE_THAT(real(0, 0).real(), Catch::Matchers::WithinAbs(0.0, tolerance));
     REQUIRE_THAT(real(0, 1).real(), Catch::Matchers::WithinAbs(0.1, tolerance));

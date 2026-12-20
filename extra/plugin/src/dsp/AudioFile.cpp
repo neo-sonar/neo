@@ -37,21 +37,25 @@ auto writeToWavFile(
 ) -> void
 {
 
-    auto const sr   = sampleRate;
-    auto const bits = bitsPerSample;
-    auto const ch   = static_cast<unsigned>(buffer.extent(0));
+    auto const ch = static_cast<unsigned>(buffer.extent(0));
 
-    auto wav    = juce::WavAudioFormat{};
-    auto out    = file.createOutputStream();
-    auto writer = std::unique_ptr<juce::AudioFormatWriter>{wav.createWriterFor(out.get(), sr, ch, bits, {}, 0)};
+    auto wav                                = juce::WavAudioFormat{};
+    std::unique_ptr<juce::OutputStream> out = file.createOutputStream();
+    auto writer                             = wav.createWriterFor(
+        out,
+        juce::AudioFormatWriter::Options{}
+            .withSampleRate(sampleRate)
+            .withNumChannels(static_cast<int>(ch))
+            .withBitsPerSample(bitsPerSample)
+            .withQualityOptionIndex(0)
+    );
 
     auto channels = std::vector<float const*>(ch);
-    for (auto i{0U}; i < ch; ++i) {
+    for (auto i{0zu}; i < ch; ++i) {
         channels[i] = std::addressof(buffer(i, 0));
     }
 
     if (writer != nullptr) {
-        out.release();
         writer->writeFromFloatArrays(channels.data(), static_cast<int>(ch), static_cast<int>(buffer.extent(1)));
     }
 }

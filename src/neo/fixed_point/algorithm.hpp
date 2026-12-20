@@ -39,7 +39,7 @@ auto apply_fixed_point_kernel(
     }
 #endif
 
-    for (auto i{0U}; i < lhs.size(); ++i) {
+    for (auto i{0zu}; i < lhs.size(); ++i) {
         out[i] = scalar_kernel(lhs[i], rhs[i]);
     }
 }
@@ -81,15 +81,15 @@ auto multiply(
 
     // NOLINTBEGIN(bugprone-branch-clone)
     if constexpr (std::same_as<Int, std::int8_t>) {
-#if defined(NEO_HAS_ISA_SSE41)
+#ifdef NEO_HAS_ISA_SSE41
         simd::apply_kernel<Int>(lhs, rhs, out, std::multiplies{}, detail::mul_kernel_s8<FractionalBits>);
         return;
 #endif
     } else if constexpr (std::same_as<Int, std::int16_t>) {
-#if defined(NEO_HAS_ISA_SSE41)
+#ifdef NEO_HAS_ISA_SSE41
         simd::apply_kernel<Int>(lhs, rhs, out, std::multiplies{}, detail::mul_kernel_s16<FractionalBits>);
         return;
-#elif defined(NEO_HAS_ISA_NEON)
+#elifdef NEO_HAS_ISA_NEON
         if constexpr (std::same_as<Int, std::int16_t> && FractionalBits == 15) {
             simd::apply_kernel<Int>(lhs, rhs, out, std::multiplies{}, detail::mul_kernel_s16);
             return;
@@ -98,7 +98,7 @@ auto multiply(
     }
     // NOLINTEND(bugprone-branch-clone)
 
-    for (auto i{0U}; i < lhs.size(); ++i) {
+    for (auto i{0zu}; i < lhs.size(); ++i) {
         out[i] = std::multiplies{}(lhs[i], rhs[i]);
     }
 }

@@ -38,7 +38,7 @@ private:
     size_type _input_pos{0};
     size_type _current_segment{0};
 
-    fft::rfft_plan<real_type> _rfft{fft::from_order, fft::next_order(size_type(4))};
+    fft::rfft_plan<real_type> _rfft{fft::from_order, fft::next_order(4zu)};
 
     stdex::mdarray<real_type, stdex::dextents<size_t, 1>> _real_window{_rfft.size()};
     stdex::mdarray<real_type, stdex::dextents<size_t, 1>> _overlap{_rfft.size()};
@@ -74,7 +74,7 @@ auto overlap_add_convolver<Complex, Fdl, Filter>::operator()(inout_vector_of<rea
     assert(std::cmp_less_equal(_block_size, inout.extent(0)));
 
     auto const num_samples = inout.extent(0);
-    auto num_processed     = size_type(0);
+    auto num_processed     = 0zu;
 
     auto real_window     = _real_window.to_mdspan();
     auto complex_window  = _complex_window.to_mdspan();

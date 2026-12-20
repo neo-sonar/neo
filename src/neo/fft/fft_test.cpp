@@ -9,7 +9,7 @@
 #include <neo/simd.hpp>
 #include <neo/testing/testing.hpp>
 
-#if defined(NEO_HAS_XSIMD)
+#ifdef NEO_HAS_XSIMD
     #include <neo/config/xsimd.hpp>
 #endif
 
@@ -110,7 +110,7 @@ auto test_fft_plan()
     }
 
 // Bug in Kokkos::layout_stride no_unique_address_emulation
-#if not defined(NEO_PLATFORM_WINDOWS)
+#ifndef NEO_PLATFORM_WINDOWS
     SECTION("inplace strided")
     {
         auto buf = stdex::mdarray<Complex, stdex::dextents<size_t, 2>, stdex::layout_left>{2, plan.size()};
@@ -136,10 +136,11 @@ auto test_complex_batch_roundtrip_fft()
     using ScalarBatch   = typename ComplexBatch::real_batch;
     using ScalarFloat   = typename ScalarComplex::value_type;
 
-    auto make_noise_signal = [](auto size) {
+    static constexpr auto make_noise_signal
+        = [](auto size) -> stdex::mdarray<ComplexBatch, stdex::dextents<size_t, 1>> {
         auto noise = neo::generate_noise_signal<ScalarComplex>(size, Catch::getSeed());
         auto buf   = stdex::mdarray<ComplexBatch, stdex::dextents<size_t, 1>>{size};
-        for (auto i{0UL}; i < size; ++i) {
+        for (auto i{0zu}; i < size; ++i) {
             buf(i) = ComplexBatch{
                 ScalarBatch::broadcast(noise(i).real()),
                 ScalarBatch::broadcast(noise(i).imag()),
@@ -148,10 +149,11 @@ auto test_complex_batch_roundtrip_fft()
         return buf;
     };
 
-    auto make_twiddles = [](auto size, neo::fft::direction dir) {
+    static constexpr auto make_twiddles
+        = [](auto size, neo::fft::direction dir) -> stdex::mdarray<ComplexBatch, stdex::dextents<size_t, 1>> {
         auto tw  = neo::fft::make_twiddle_lut_radix2<ScalarComplex>(size, dir);
         auto buf = stdex::mdarray<ComplexBatch, stdex::dextents<size_t, 1>>{tw.extents()};
-        for (auto i{0UL}; i < buf.extent(0); ++i) {
+        for (auto i{0zu}; i < buf.extent(0); ++i) {
             buf(i) = ComplexBatch{
                 ScalarBatch::broadcast(tw(i).real()),
                 ScalarBatch::broadcast(tw(i).imag()),
@@ -172,7 +174,7 @@ auto test_complex_batch_roundtrip_fft()
     execute_dit2_kernel(Kernel{}, inout.to_mdspan(), forward_twiddles.to_mdspan());
     execute_dit2_kernel(Kernel{}, inout.to_mdspan(), backward_twiddles.to_mdspan());
 
-    for (auto i{0U}; i < inout.extent(0); ++i) {
+    for (auto i{0zu}; i < inout.extent(0); ++i) {
         auto const real_batch = inout(i).real();
         auto const imag_batch = inout(i).imag();
 
@@ -211,7 +213,7 @@ auto test_complex_batch_roundtrip_fft()
 
 }  // namespace
 
-#if defined(NEO_HAS_APPLE_ACCELERATE)
+#ifdef NEO_HAS_APPLE_ACCELERATE
 TEMPLATE_TEST_CASE(
     "neo/fft: apple_vdsp_fft_plan",
     "",
@@ -225,7 +227,7 @@ TEMPLATE_TEST_CASE(
 }
 #endif
 
-#if defined(NEO_HAS_INTEL_IPP)
+#ifdef NEO_HAS_INTEL_IPP
 TEMPLATE_TEST_CASE(
     "neo/fft: intel_ipp_fft_plan",
     "",
@@ -239,7 +241,7 @@ TEMPLATE_TEST_CASE(
 }
 #endif
 
-#if defined(NEO_HAS_INTEL_MKL)
+#ifdef NEO_HAS_INTEL_MKL
 TEMPLATE_TEST_CASE(
     "neo/fft: intel_mkl_fft_plan",
     "",
@@ -268,7 +270,7 @@ TEMPLATE_PRODUCT_TEST_CASE(
     test_fft_plan<typename TestType::plan_type>();
 }
 
-#if defined(NEO_HAS_XSIMD)
+#ifdef NEO_HAS_XSIMD
 TEMPLATE_PRODUCT_TEST_CASE(
     "neo/fft: c2c_dit2_plan",
     "",

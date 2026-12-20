@@ -35,7 +35,7 @@ struct fallback_dft_plan
         auto const coef_forward  = static_cast<Float>(std::numbers::pi) / n * Float(-1);
         auto const coef_backward = static_cast<Float>(std::numbers::pi) / n * Float(1);
 
-        for (std::size_t i{0}; i < size; ++i) {
+        for (auto i{0zu}; i < size; ++i) {
             auto const j = static_cast<Float>((i * i) % (size * 2));
 
             wf[i] = math::polar(Float(1), j * coef_forward);
@@ -85,7 +85,7 @@ private:
     size_type _size;
     fft_plan<Complex> _plan{
         fft::from_order,
-        fft::next_order(size() * size_type(2) + size_type(1)),
+        fft::next_order(size() * 2zu + 1zu),
     };
 
     stdex::mdarray<Complex, stdex::dextents<std::size_t, 1>> _wf{size()};

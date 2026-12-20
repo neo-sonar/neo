@@ -40,7 +40,7 @@ inline auto ipp_check(int status) -> void
 
         auto const found = std::ranges::find(errors, ec, &std::pair<int, std::string_view>::first);
         if (found == std::ranges::end(errors)) {
-            return "ipp: unkown error" + std::to_string(ec);
+            return "ipp: unknown error code: " + std::to_string(ec);
         }
         return std::string{found->second};
     };
@@ -96,7 +96,7 @@ template<typename Setup>
 {
     static constexpr auto hint = ippAlgHintNone;
 
-    auto const len = static_cast<int>(size_t(1) << order);
+    auto const len = static_cast<int>(static_cast<size_t>(1) << order);
 
     int spec_size = 0;
     int init_size = 0;
@@ -188,7 +188,7 @@ private:
     {
         using complex_type                     = ::Ipp32fc;
         using handle_type                      = ::IppsFFTSpec_C_32fc;
-        static constexpr auto max_order        = size_type{28};
+        static constexpr auto max_order        = 28zu;
         static constexpr auto get_size         = ::ippsFFTGetSize_C_32fc;
         static constexpr auto init             = ::ippsFFTInit_C_32fc;
         static constexpr auto forward_copy     = ::ippsFFTFwd_CToC_32fc;
@@ -201,7 +201,7 @@ private:
     {
         using complex_type                     = ::Ipp64fc;
         using handle_type                      = ::IppsFFTSpec_C_64fc;
-        static constexpr auto max_order        = size_type{27};
+        static constexpr auto max_order        = 27zu;
         static constexpr auto get_size         = ::ippsFFTGetSize_C_64fc;
         static constexpr auto init             = ::ippsFFTInit_C_64fc;
         static constexpr auto forward_copy     = ::ippsFFTFwd_CToC_64fc;
@@ -433,8 +433,9 @@ struct intel_ipp_rfft_plan
     {
         assert(std::cmp_equal(in.extent(0), size()));
 
-        if constexpr (always_vectorizable<InVec> and always_vectorizable<OutVec>
-                      and (sizeof(complex_type) == sizeof(Float) * 2)) {
+        if constexpr (
+            always_vectorizable<InVec> and always_vectorizable<OutVec> and (sizeof(complex_type) == sizeof(Float) * 2)
+        ) {
             auto* const out_ptr = reinterpret_cast<Float*>(out.data_handle());
             setup::forward_copy(in.data_handle(), out_ptr, _handle, _work_buf.get());
         } else {
@@ -444,7 +445,7 @@ struct intel_ipp_rfft_plan
             setup::forward_inplace(_buffer.data(), _handle, _work_buf.get());
 
             auto const coeffs = size() / 2 + 1;
-            for (auto i{0U}; i < coeffs; ++i) {
+            for (auto i{0zu}; i < coeffs; ++i) {
                 out[i] = complex_type{buf[i * 2], buf[i * 2 + 1]};
             }
         }
@@ -453,13 +454,14 @@ struct intel_ipp_rfft_plan
     template<in_vector_of<complex_type> InVec, out_vector_of<Float> OutVec>
     auto operator()(InVec in, OutVec out) noexcept -> void
     {
-        if constexpr (always_vectorizable<InVec> and always_vectorizable<OutVec>
-                      and (sizeof(complex_type) == sizeof(Float) * 2)) {
+        if constexpr (
+            always_vectorizable<InVec> and always_vectorizable<OutVec> and (sizeof(complex_type) == sizeof(Float) * 2)
+        ) {
             auto* const in_ptr = reinterpret_cast<Float*>(in.data_handle());
             setup::backward_copy(in_ptr, out.data_handle(), _handle, _work_buf.get());
         } else {
             auto buf = _buffer.to_mdspan();
-            for (auto i{0U}; i < in.size(); ++i) {
+            for (auto i{0zu}; i < in.size(); ++i) {
                 buf[i * 2]     = real(in[i]);
                 buf[i * 2 + 1] = imag(in[i]);
             }

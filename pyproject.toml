@@ -8,16 +8,17 @@ version = "0.1.0"
 description = "Audio DSP library"
 readme = "README.md"
 authors = [{ name = "Tobias Hienzsch", email = "post@tobias-hienzsch.de" }]
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 dependencies = ["numpy"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
 ]
 
 [project.urls]
@@ -28,9 +29,9 @@ Issues = "https://github.com/neo-sonar/neo/issues"
 test = ["pytest", "pytest-cov"]
 
 [tool.scikit-build]
-cmake.minimum-version = "3.23"
+cmake.version = ">=3.26"
 cmake.source-dir = "."
-cmake.targets = ["_neo"]
+build.targets = ["_neo"]
 wheel.packages = ["extra/python/src/neo"]
 wheel.expand-macos-universal-tags = true
 

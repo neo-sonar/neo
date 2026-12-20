@@ -22,7 +22,7 @@ auto test_dft_plan()
     using Float   = typename Complex::value_type;
 
     auto const max_size = sizeof(Float) == 8 ? 512 : 128;
-    auto const size     = GENERATE(range(std::size_t(2), std::size_t(max_size)));
+    auto const size     = GENERATE(range(2zu, std::size_t(max_size)));
     CAPTURE(size);
 
     auto plan = Plan{size};
@@ -36,7 +36,7 @@ auto test_dft_plan()
 
         neo::fft::dft(plan, x);
 
-        for (auto i{0U}; i < size; ++i) {
+        for (auto i{0zu}; i < size; ++i) {
             CAPTURE(i);
             REQUIRE(x[i].real() == Catch::Approx(Float(1)));
         }
@@ -56,7 +56,7 @@ auto test_dft_plan()
         neo::fft::dft(plan, x);
         neo::fft::idft(plan, x);
 
-        for (auto i{0U}; i < x.extent(0); ++i) {
+        for (auto i{0zu}; i < x.extent(0); ++i) {
             CAPTURE(i);
 
             auto const n     = static_cast<double>(size);
@@ -100,7 +100,7 @@ TEMPLATE_TEST_CASE("neo/fft: fallback_dft_plan", "", std::complex<float>, std::c
     test_dft_plan<neo::fft::fallback_dft_plan<TestType>>();
 }
 
-#if defined(NEO_HAS_INTEL_IPP)
+#ifdef NEO_HAS_INTEL_IPP
 TEMPLATE_TEST_CASE("neo/fft: intel_ipp_dft_plan", "", std::complex<float>, std::complex<double>)
 {
     test_dft_plan<neo::fft::intel_ipp_dft_plan<TestType>>();

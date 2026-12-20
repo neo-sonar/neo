@@ -60,7 +60,7 @@ struct hamming_window
 auto fill_window(inout_vector auto vec, auto const& window)
 {
     auto const size = static_cast<std::size_t>(vec.extent(0));
-    for (auto i = std::size_t(0); i < size; ++i) {
+    for (auto i = 0zu; i < size; ++i) {
         vec(i) = window(i, size);
     }
 }

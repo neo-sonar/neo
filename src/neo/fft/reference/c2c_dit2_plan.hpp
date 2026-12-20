@@ -57,7 +57,7 @@ c2c_dit2_plan<Complex, Kernel>::c2c_dit2_plan(from_order_tag /*tag*/, size_type 
 template<typename Complex, typename Kernel>
 constexpr auto c2c_dit2_plan<Complex, Kernel>::max_order() noexcept -> size_type
 {
-    return size_type{27};
+    return 27zu;
 }
 
 template<typename Complex, typename Kernel>
@@ -98,7 +98,7 @@ template<typename Complex, typename Kernel>
 auto c2c_dit2_plan<Complex, Kernel>::check_order(size_type order) -> size_type
 {
     if (order > max_order()) {
-        throw std::runtime_error{"fallback: unsupported order '" + std::to_string(int(order)) + "'"};
+        throw std::runtime_error{"fallback: unsupported order '" + std::to_string(static_cast<int>(order)) + "'"};
     }
     return order;
 }

@@ -21,10 +21,10 @@ auto direct_convolve(Signal signal, Patch patch, Output output) noexcept -> void
     assert(std::cmp_equal(output.extent(0), mm));
 
     if (n >= l) {
-        auto i = size_t{0};
-        for (auto k = size_t{0}; k < l; k++) {
+        auto i = 0zu;
+        for (auto k = 0zu; k < l; k++) {
             output[k] = 0.0;
-            for (auto m = size_t{0}; m <= k; m++) {
+            for (auto m = 0zu; m <= k; m++) {
                 output[k] += signal[m] * patch[k - m];
             }
         }
@@ -40,10 +40,10 @@ auto direct_convolve(Signal signal, Patch patch, Output output) noexcept -> void
         return;
     }
 
-    auto i = size_t{0};
-    for (auto k = size_t{0}; k < n; k++) {
+    auto i = 0zu;
+    for (auto k = 0zu; k < n; k++) {
         output[k] = 0.0;
-        for (auto m = size_t{0}; m <= k; m++) {
+        for (auto m = 0zu; m <= k; m++) {
             output[k] += patch[m] * signal[k - m];
         }
     }
@@ -61,7 +61,7 @@ auto direct_convolve(Signal signal, Patch patch, Output output) noexcept -> void
 /// \ingroup neo-convolution
 template<in_vector Signal, in_vector Patch>
     requires(std::same_as<value_type_t<Signal>, value_type_t<Patch>>)
-auto direct_convolve(Signal signal, Patch patch)
+auto direct_convolve(Signal signal, Patch patch) -> stdex::mdarray<value_type_t<Signal>, stdex::dextents<size_t, 1>>
 {
     using Float = value_type_t<Signal>;
 

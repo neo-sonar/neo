@@ -23,13 +23,13 @@ struct c2c_stockham_dit4_plan
 
     c2c_stockham_dit4_plan(from_order_tag /*tag*/, size_type order) : _order{order} {}
 
-    [[nodiscard]] static constexpr auto max_order() noexcept -> size_type { return size_type{11}; }
+    [[nodiscard]] static constexpr auto max_order() noexcept -> size_type { return 11zu; }
 
-    [[nodiscard]] static constexpr auto max_size() noexcept -> size_type { return ipow<size_type(4)>(max_order()); }
+    [[nodiscard]] static constexpr auto max_size() noexcept -> size_type { return ipow<4zu>(max_order()); }
 
     [[nodiscard]] auto order() const noexcept -> size_type { return _order; }
 
-    [[nodiscard]] auto size() const noexcept -> size_type { return ipow<size_type(4)>(order()); }
+    [[nodiscard]] auto size() const noexcept -> size_type { return ipow<4zu>(order()); }
 
     template<inout_vector_of<Complex> Vec>
     auto operator()(Vec x, direction dir) noexcept -> void
@@ -93,7 +93,7 @@ private:
     static auto make_twiddle_lut(size_t n) -> stdex::mdarray<Complex, stdex::dextents<std::size_t, 3>>
     {
         auto w = stdex::mdarray<Complex, stdex::dextents<std::size_t, 3>>(2zu, n / 4zu, 3zu);
-        for (std::size_t i = 0; i < w.size(); i++) {
+        for (auto i{0zu}; i < w.size(); i++) {
             // w(0, i, 0) = twiddle<Complex>(n, 1 * i, fft::direction::forward);
             // w(0, i, 1) = twiddle<Complex>(n, 2 * i, fft::direction::forward);
             // w(0, i, 2) = twiddle<Complex>(n, 3 * i, fft::direction::forward);

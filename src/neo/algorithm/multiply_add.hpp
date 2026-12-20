@@ -9,11 +9,11 @@
 #include <neo/container/mdspan.hpp>
 #include <neo/simd/native.hpp>
 
-#if defined(NEO_HAS_APPLE_ACCELERATE)
+#ifdef NEO_HAS_APPLE_ACCELERATE
     #include <Accelerate/Accelerate.h>
 #endif
 
-#if defined(NEO_HAS_XSIMD)
+#ifdef NEO_HAS_XSIMD
     #include <neo/config/xsimd.hpp>
 #endif
 
@@ -42,7 +42,7 @@ auto multiply_add(
     auto const inc      = reg::size;
     auto const vec_size = size - (size % inc);
 
-    for (auto i = std::size_t(0); i < vec_size; i += inc) {
+    for (auto i = 0zu; i < vec_size; i += inc) {
         auto const xre = reg::loadu(&x_real[i]);
         auto const xim = reg::loadu(&x_imag[i]);
         auto const yre = reg::loadu(&y_real[i]);
@@ -76,7 +76,7 @@ auto multiply_add(
 
 }  // namespace detail
 
-#if defined(NEO_HAS_APPLE_ACCELERATE)
+#ifdef NEO_HAS_APPLE_ACCELERATE
     #define NEO_HAS_SIMD_SPLIT_COMPLEX_MULTIPLY_ADD
 
 template<std::floating_point Float>
@@ -203,7 +203,7 @@ auto multiply_add(
 
 #endif
 
-#if defined(NEO_HAS_XSIMD)
+#ifdef NEO_HAS_XSIMD
 template<std::floating_point Float>
     requires(not std::same_as<Float, long double>)
 auto multiply_add(
@@ -219,7 +219,7 @@ auto multiply_add(
     auto const inc      = batch_type::size;
     auto const vec_size = size - size % inc;
 
-    for (auto i = std::size_t(0); i < vec_size; i += inc) {
+    for (auto i = 0zu; i < vec_size; i += inc) {
         auto const x_vec   = batch_type::load_unaligned(&x[i]);
         auto const y_vec   = batch_type::load_unaligned(&y[i]);
         auto const z_vec   = batch_type::load_unaligned(&z[i]);
@@ -232,7 +232,7 @@ auto multiply_add(
     }
 }
 
-    #if not defined(NEO_HAS_SIMD_SPLIT_COMPLEX_MULTIPLY_ADD)
+    #ifndef NEO_HAS_SIMD_SPLIT_COMPLEX_MULTIPLY_ADD
 template<std::floating_point Float>
     requires(not std::same_as<Float, long double>)
 auto multiply_add(
@@ -252,7 +252,7 @@ auto multiply_add(
     auto const inc      = batch_type::size;
     auto const vec_size = size - size % inc;
 
-    for (auto i = std::size_t(0); i < vec_size; i += inc) {
+    for (auto i = 0zu; i < vec_size; i += inc) {
         auto const xre = batch_type::load_unaligned(&x_real[i]);
         auto const xim = batch_type::load_unaligned(&x_imag[i]);
         auto const yre = batch_type::load_unaligned(&y_real[i]);
@@ -291,7 +291,7 @@ constexpr auto multiply_add(VecX x, VecY y, VecZ z, VecOut out) noexcept -> void
 {
     assert(detail::extents_equal(x, y, z, out));
 
-#if defined(NEO_HAS_XSIMD)
+#ifdef NEO_HAS_XSIMD
     if constexpr (always_vectorizable<VecX, VecY, VecZ, VecOut>) {
         auto x_ptr   = x.data_handle();
         auto y_ptr   = y.data_handle();
@@ -355,12 +355,12 @@ multiply_add(split_complex<VecX> x, split_complex<VecY> y, split_complex<VecZ> z
         [[maybe_unused]] auto const* zre = z.real.data_handle();
         [[maybe_unused]] auto const* zim = z.imag.data_handle();
 
-        [[maybe_unused]] auto* ore = out.real.data_handle();
-        [[maybe_unused]] auto* oim = out.imag.data_handle();
+        [[maybe_unused]] auto* out_re = out.real.data_handle();
+        [[maybe_unused]] auto* out_im = out.imag.data_handle();
 
 #if defined(NEO_HAS_SIMD_SPLIT_COMPLEX_MULTIPLY_ADD) or defined(NEO_HAS_XSIMD)
-        if constexpr (requires { simd::multiply_add(xre, xim, yre, yim, zre, zim, ore, oim, size); }) {
-            simd::multiply_add(xre, xim, yre, yim, zre, zim, ore, oim, size);
+        if constexpr (requires { simd::multiply_add(xre, xim, yre, yim, zre, zim, out_re, out_im, size); }) {
+            simd::multiply_add(xre, xim, yre, yim, zre, zim, out_re, out_im, size);
             return;
         }
 #endif

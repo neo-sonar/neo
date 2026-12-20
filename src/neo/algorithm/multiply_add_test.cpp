@@ -45,7 +45,7 @@ static auto test_csr_matrix()
 
 TEMPLATE_TEST_CASE("neo/algorithm: multiply_add(csr_matrix)", "", float, double) { test_csr_matrix<TestType>(); }
 
-#if defined(NEO_HAS_BUILTIN_FLOAT16)
+#ifdef NEO_HAS_BUILTIN_FLOAT16
 TEMPLATE_TEST_CASE("neo/algorithm: multiply_add(csr_matrix)", "", _Float16) { test_csr_matrix<TestType>(); }
 #endif
 

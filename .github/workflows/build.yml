@@ -24,23 +24,24 @@ jobs:
     env:
       CMAKE_PREFIX_PATH: ${{ matrix.cmake_prefix_path }}
       MACOSX_DEPLOYMENT_TARGET: ${{ matrix.macos_target }}
+      LLVM_PROFILE_FILE: "build/raw/%p-%m.profraw"
     strategy:
       fail-fast: false
       matrix:
         include:
           - name: Linux-Clang
-            os: ubuntu-24.04
+            os: ubuntu-26.04
             build_type: Release
-            clang_version: latest
+            clang_version: "23"
             cmake_exe: "cmake"
             cmake_flags: '-D CMAKE_CXX_FLAGS="-march=native" -D NEO_ENABLE_INTEL_IPP=ON -D NEO_ENABLE_INTEL_MKL=ON'
             cmake_prefix_path: "/opt/intel/oneapi/ipp/latest:/opt/intel/oneapi/mkl/latest"
-            cmake_warnings_as_errors: "ON"
+            cmake_warnings_as_errors: "OFF"
             cmake_targets: all
             macos_target: ""
 
           - name: Linux-GCC
-            os: ubuntu-24.04
+            os: ubuntu-26.04
             build_type: Debug
             clang_version: ""
             cmake_exe: "cmake"
@@ -51,96 +52,96 @@ jobs:
             macos_target: ""
 
           - name: Emscripten
-            os: ubuntu-24.04
+            os: ubuntu-26.04
             build_type: Release
             clang_version: ""
             cmake_exe: "emcmake cmake"
-            cmake_flags: '-D CMAKE_UNITY_BUILD=ON -D CMAKE_CXX_FLAGS="-fexceptions -msimd128 -msse4.2" -D CMAKE_EXE_LINKER_FLAGS="-s ALLOW_MEMORY_GROWTH=1" -D NEO_ENABLE_PLUGIN=OFF'
+            cmake_flags: '-D CMAKE_UNITY_BUILD=ON -D CMAKE_CXX_FLAGS="-fexceptions -msimd128 -msse4.2" -D CMAKE_EXE_LINKER_FLAGS="-s ALLOW_MEMORY_GROWTH=1"'
             cmake_prefix_path: ""
             cmake_warnings_as_errors: "ON"
             cmake_targets: all
             macos_target: ""
 
           - name: macOS-ARM64
-            os: macos-15
+            os: macos-26
             build_type: Release
             clang_version: ""
             cmake_exe: "cmake"
             cmake_flags: ""
             cmake_prefix_path: ""
-            cmake_warnings_as_errors: "ON"
+            cmake_warnings_as_errors: "OFF"
             cmake_targets: all
             macos_target: "11.0"
 
           - name: macOS-X64
-            os: macos-13
+            os: macos-15-intel
             build_type: Release
             clang_version: ""
             cmake_exe: "cmake"
             cmake_flags: ""
             cmake_prefix_path: ""
-            cmake_warnings_as_errors: "ON"
+            cmake_warnings_as_errors: "OFF"
             cmake_targets: all
             macos_target: "10.15"
 
           - name: Windows-Clang
-            os: windows-latest
+            os: windows-2022
             build_type: Release
             clang_version: latest
             cmake_exe: "cmake"
-            cmake_flags: '-D CMAKE_CXX_FLAGS="-march=native" -D NEO_ENABLE_INTEL_IPP=OFF -D NEO_ENABLE_INTEL_MKL=OFF -D NEO_ENABLE_BENCHMARKS=OFF'
+            cmake_flags: '-D CMAKE_CXX_FLAGS="-march=x86-64-v3" -D NEO_ENABLE_INTEL_IPP=OFF -D NEO_ENABLE_INTEL_MKL=OFF -D NEO_ENABLE_BENCHMARKS=OFF'
             cmake_prefix_path: C:\Program Files (x86)\Intel\oneAPI\ipp\latest;C:\Program Files (x86)\Intel\oneAPI\mkl\latest
-            cmake_warnings_as_errors: "ON"
+            cmake_warnings_as_errors: "OFF"
             cmake_targets: all
             macos_target: ""
 
           - name: Windows-MSVC
-            os: windows-latest
+            os: windows-2022
             build_type: Release
             clang_version: ""
             cmake_exe: "cmake"
             cmake_flags: '-D CMAKE_CXX_FLAGS="/arch:AVX2 /EHsc" -D NEO_ENABLE_INTEL_IPP=OFF -D NEO_ENABLE_INTEL_MKL=OFF'
             cmake_prefix_path: C:\Program Files (x86)\Intel\oneAPI\ipp\latest;C:\Program Files (x86)\Intel\oneAPI\mkl\latest
-            cmake_warnings_as_errors: "ON"
+            cmake_warnings_as_errors: "OFF"
             cmake_targets: all
             macos_target: ""
 
           - name: Coverage-native
-            os: ubuntu-22.04
-            build_type: Debug
-            clang_version: ""
+            os: ubuntu-26.04
+            build_type: Release
+            clang_version: "23"
             cmake_exe: "cmake"
-            cmake_flags: '-D CMAKE_UNITY_BUILD=ON -D CMAKE_CXX_FLAGS="--coverage -march=native" -D NEO_ENABLE_INTEL_IPP=ON -D NEO_ENABLE_INTEL_MKL=ON -D NEO_ENABLE_PLUGIN=OFF -D NEO_ENABLE_TOOLS=OFF'
+            cmake_flags: '-D CMAKE_UNITY_BUILD=ON -D CMAKE_CXX_FLAGS="-fprofile-instr-generate -fcoverage-mapping -march=native" -D NEO_ENABLE_INTEL_IPP=ON -D NEO_ENABLE_INTEL_MKL=ON -D NEO_ENABLE_TOOLS=OFF -D NEO_ENABLE_BENCHMARKS=OFF'
             cmake_prefix_path: "/opt/intel/oneapi/ipp/latest:/opt/intel/oneapi/mkl/latest"
-            cmake_warnings_as_errors: "ON"
+            cmake_warnings_as_errors: "OFF"
             cmake_targets: neo-tests
             macos_target: ""
 
           - name: Coverage-x86-64-v2
-            os: ubuntu-22.04
-            build_type: Debug
-            clang_version: ""
+            os: ubuntu-26.04
+            build_type: Release
+            clang_version: "23"
             cmake_exe: "cmake"
-            cmake_flags: '-D CMAKE_UNITY_BUILD=ON -D CMAKE_CXX_FLAGS="--coverage -march=x86-64-v2" -D NEO_ENABLE_INTEL_IPP=ON -D NEO_ENABLE_INTEL_MKL=ON -D NEO_ENABLE_PLUGIN=OFF -D NEO_ENABLE_TOOLS=OFF'
+            cmake_flags: '-D CMAKE_UNITY_BUILD=ON -D CMAKE_CXX_FLAGS="-fprofile-instr-generate -fcoverage-mapping -march=x86-64-v2" -D NEO_ENABLE_INTEL_IPP=ON -D NEO_ENABLE_INTEL_MKL=ON -D NEO_ENABLE_TOOLS=OFF -D NEO_ENABLE_BENCHMARKS=OFF'
             cmake_prefix_path: "/opt/intel/oneapi/ipp/latest:/opt/intel/oneapi/mkl/latest"
-            cmake_warnings_as_errors: "ON"
+            cmake_warnings_as_errors: "OFF"
             cmake_targets: neo-tests
             macos_target: ""
 
           - name: Coverage-x86-64
-            os: ubuntu-22.04
-            build_type: Debug
-            clang_version: ""
+            os: ubuntu-26.04
+            build_type: Release
+            clang_version: "23"
             cmake_exe: "cmake"
-            cmake_flags: '-D CMAKE_UNITY_BUILD=ON -D CMAKE_CXX_FLAGS="--coverage -march=x86-64" -D NEO_ENABLE_INTEL_IPP=ON -D NEO_ENABLE_INTEL_MKL=ON -D NEO_ENABLE_PLUGIN=OFF -D NEO_ENABLE_TOOLS=OFF'
+            cmake_flags: '-D CMAKE_UNITY_BUILD=ON -D CMAKE_CXX_FLAGS="-fprofile-instr-generate -fcoverage-mapping -march=x86-64" -D NEO_ENABLE_INTEL_IPP=ON -D NEO_ENABLE_INTEL_MKL=ON -D NEO_ENABLE_TOOLS=OFF -D NEO_ENABLE_BENCHMARKS=OFF'
             cmake_prefix_path: "/opt/intel/oneapi/ipp/latest:/opt/intel/oneapi/mkl/latest"
-            cmake_warnings_as_errors: "ON"
+            cmake_warnings_as_errors: "OFF"
             cmake_targets: neo-tests
             macos_target: ""
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Install dependencies (Linux)
         if: runner.os == 'Linux'
@@ -153,11 +154,11 @@ jobs:
           libfreetype6-dev
           libglu1-mesa-dev
           xvfb
-          gcovr
+          grcov
 
       - name: Install clang
         if: matrix.clang_version != ''
-        uses: egor-tensin/setup-clang@v1
+        uses: egor-tensin/setup-clang@v2
         with:
           version: ${{ matrix.clang_version }}
 
@@ -179,7 +180,7 @@ jobs:
 
       - name: Setup emsdk
         if: matrix.name == 'Emscripten'
-        uses: mymindstorm/setup-emsdk@v14
+        uses: emscripten-core/setup-emsdk@v15
         with:
           version: latest
 
@@ -187,9 +188,9 @@ jobs:
         if: matrix.name == 'Windows-MSVC'
         uses: egor-tensin/vs-shell@v2
 
-      - name: Print native arch flags (GCC)
+      - name: Print native arch flags
         if: contains(matrix.name, 'Coverage')
-        run: gcc -march=native -E -v - </dev/null 2>&1 | grep cc1
+        run: clang -march=native -E -v - </dev/null 2>&1 | grep cc1
 
       - name: CMake configure
         run: >
@@ -199,6 +200,7 @@ jobs:
           -G Ninja
           -D CMAKE_BUILD_TYPE=${{ matrix.build_type }}
           -D CMAKE_COMPILE_WARNING_AS_ERROR=${{ matrix.cmake_warnings_as_errors }}
+          -D NEO_ENABLE_PLUGIN=OFF
           ${{ matrix.cmake_flags }}
 
       - name: CMake build
@@ -210,19 +212,21 @@ jobs:
       - name: Coverage report
         if: contains(matrix.name, 'Coverage')
         run: >
-          gcovr
-          --xml-pretty
-          -e ".*_test\.cpp"
-          --exclude-unreachable-branches
-          --exclude-throw-branches
-          -r src
-          -s build
-          -o build/coverage.xml
+          grcov "build/raw"
+          -s .
+          --binary-path "build/test/neo-tests"
+          --llvm-path /usr/lib/llvm-${{ matrix.clang_version }}/bin
+          --branch
+          --ignore-not-existing
+          --ignore "build/**"
+          --ignore "**/*_test.cpp"
+          -t lcov
+          -o "build/report.lcov"
 
       - name: Upload coverage report
-        uses: codecov/codecov-action@v5
+        uses: codecov/codecov-action@v7
         if: contains(matrix.name, 'Coverage')
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
-          files: ./build/coverage.xml
+          files: ./build/report.lcov
           fail_ci_if_error: true

@@ -56,7 +56,7 @@ struct stft_plan
 
     template<in_matrix InMat>
         requires std::convertible_to<value_type_t<InMat>, Float>
-    [[nodiscard]] auto operator()(InMat x)
+    [[nodiscard]] auto operator()(InMat x) -> stdex::mdarray<Complex, stdex::dextents<std::size_t, 3>>
     {
         auto const frame_len = _options.frame_size;
         auto const overlap   = _options.overlap_size;
@@ -76,8 +76,8 @@ struct stft_plan
             num_bins,
         };
 
-        for (auto ch_idx = std::size_t(0); ch_idx < num_channels; ++ch_idx) {
-            for (auto frame_idx = std::size_t(0); frame_idx < num_frames; ++frame_idx) {
+        for (auto ch_idx = 0zu; ch_idx < num_channels; ++ch_idx) {
+            for (auto frame_idx = 0zu; frame_idx < num_frames; ++frame_idx) {
                 auto const sample_idx  = frame_idx * frame_len - frame_idx * overlap;
                 auto const num_samples = std::min(signal_len - sample_idx, frame_len);
 

@@ -111,7 +111,7 @@ struct c2c_dit2_plan
 
     [[nodiscard]] auto order() const noexcept -> size_type { return _order; }
 
-    [[nodiscard]] auto size() const noexcept -> size_type { return size_type(1) << _order; }
+    [[nodiscard]] auto size() const noexcept -> size_type { return 1zu << _order; }
 
     template<inout_vector Vec>
         requires std::same_as<typename Vec::value_type, Float>
@@ -145,7 +145,7 @@ struct rfft_plan
 
     [[nodiscard]] auto order() const noexcept -> size_type { return _order; }
 
-    [[nodiscard]] auto size() const noexcept -> size_type { return size_type(1) << _order; }
+    [[nodiscard]] auto size() const noexcept -> size_type { return 1zu << _order; }
 
     template<inout_vector Vec>
         requires std::same_as<typename Vec::value_type, Float>

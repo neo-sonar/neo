@@ -6,6 +6,7 @@ Checks:
   - -bugprone-exception-escape
   - -bugprone-macro-parentheses
   - -bugprone-signed-char-misuse
+  - -bugprone-throwing-static-initialization
   - -bugprone-unchecked-optional-access
 
   - cert-*
@@ -22,32 +23,38 @@ Checks:
   - cppcoreguidelines-*
   - -cppcoreguidelines-avoid-non-const-global-variables
   - -cppcoreguidelines-macro-usage
+  - -cppcoreguidelines-pro-bounds-avoid-unchecked-container-access
   - -cppcoreguidelines-pro-bounds-constant-array-index
   - -cppcoreguidelines-pro-bounds-pointer-arithmetic
   - -cppcoreguidelines-pro-type-reinterpret-cast
 
   - hicpp-*
   - -hicpp-explicit-conversions
-  - -hicpp-signed-bitwise
 
   - misc-*
+  - -misc-const-correctness
   - -misc-include-cleaner
   - -misc-no-recursion
   - -misc-use-anonymous-namespace
 
   - modernize-*
+  - -modernize-use-std-print
+  - -modernize-use-trailing-return-type
+
   - performance-*
   - -performance-enum-size
 
   - readability-*
   - readability-identifier-naming
-  - -readability-function-cognitive-complexity
   - -readability-identifier-length
   - -readability-math-missing-parentheses
   - -readability-qualified-auto
+  - -readability-redundant-typename
 
   - -*-avoid-c-arrays
+  - -*-explicit-constructor
   - -*-magic-numbers
+  - -*-signed-bitwise
   - -*-uppercase-literal-suffix
   - -*-vararg
 
@@ -57,45 +64,26 @@ HeaderFileExtensions: ["hpp"]
 ImplementationFileExtensions: ["cpp"]
 ExcludeHeaderFilterRegex: "(.*/catch2/*)|(.*/xsimd/*)"
 CheckOptions:
-  - key: bugprone-easily-swappable-parameters.MinimumLength
-    value: 4
-  - key: cppcoreguidelines-avoid-do-while.IgnoreMacros
-    value: true
-  - key: misc-non-private-member-variables-in-classes.IgnoreClassesWithAllMemberVariablesBeingPublic
-    value: true
-  - key: readability-identifier-naming.ClassCase
-    value: lower_case
-  - key: readability-identifier-naming.ClassMemberCase
-    value: lower_case
-  - key: readability-identifier-naming.ClassMethodCase
-    value: lower_case
-  - key: readability-identifier-naming.ClassConstantCase
-    value: lower_case
-  - key: readability-identifier-naming.ConceptCase
-    value: lower_case
-  - key: readability-identifier-naming.ConstantCase
-    value: lower_case
-  - key: readability-identifier-naming.EnumCase
-    value: lower_case
-  - key: readability-identifier-naming.EnumConstantCase
-    value: lower_case
-  - key: readability-identifier-naming.FunctionCase
-    value: lower_case
-  - key: readability-identifier-naming.IgnoreMainLikeFunctions
-    value: 1
-  - key: readability-identifier-naming.MemberCase
-    value: lower_case
-  - key: readability-identifier-naming.MethodCase
-    value: lower_case
-  - key: readability-identifier-naming.NamespaceCase
-    value: lower_case
-  - key: readability-identifier-naming.ParameterCase
-    value: lower_case
-  - key: readability-identifier-naming.PrivateMemberPrefix
-    value: _
-  - key: readability-identifier-naming.TemplateParameterCase
-    value: CamelCase
-  - key: readability-identifier-naming.UnionCase
-    value: lower_case
-  - key: readability-identifier-naming.VariableCase
-    value: lower_case
+  bugprone-easily-swappable-parameters.MinimumLength: 4
+  cppcoreguidelines-avoid-do-while.IgnoreMacros: true
+  misc-non-private-member-variables-in-classes.IgnoreClassesWithAllMemberVariablesBeingPublic: true
+  readability-function-cognitive-complexity.DescribeBasicIncrements: false
+  readability-function-cognitive-complexity.IgnoreMacros: true
+  readability-identifier-naming.ClassCase: lower_case
+  readability-identifier-naming.ClassConstantCase: lower_case
+  readability-identifier-naming.ClassMemberCase: lower_case
+  readability-identifier-naming.ClassMethodCase: lower_case
+  readability-identifier-naming.ConceptCase: lower_case
+  readability-identifier-naming.ConstantCase: lower_case
+  readability-identifier-naming.EnumCase: lower_case
+  readability-identifier-naming.EnumConstantCase: lower_case
+  readability-identifier-naming.FunctionCase: lower_case
+  readability-identifier-naming.IgnoreMainLikeFunctions: 1
+  readability-identifier-naming.MemberCase: lower_case
+  readability-identifier-naming.MethodCase: lower_case
+  readability-identifier-naming.NamespaceCase: lower_case
+  readability-identifier-naming.ParameterCase: lower_case
+  readability-identifier-naming.PrivateMemberPrefix: _
+  readability-identifier-naming.TemplateParameterCase: CamelCase
+  readability-identifier-naming.UnionCase: lower_case
+  readability-identifier-naming.VariableCase: lower_case

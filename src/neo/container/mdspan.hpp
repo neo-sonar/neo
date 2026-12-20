@@ -4,30 +4,36 @@
 
 #include <neo/type_traits/value_type_t.hpp>
 
-#if defined(__clang__)
+#ifdef __clang__
     #pragma clang diagnostic push
+    #pragma clang diagnostic ignored "-Wdisabled-macro-expansion"
     #pragma clang diagnostic ignored "-Wextra-semi"
     #pragma clang diagnostic ignored "-Wmissing-noreturn"
+    #pragma clang diagnostic ignored "-Wmissing-variable-declarations"
     #pragma clang diagnostic ignored "-Wold-style-cast"
     #pragma clang diagnostic ignored "-Wreserved-identifier"
     #pragma clang diagnostic ignored "-Wshadow"
     #pragma clang diagnostic ignored "-Wsign-compare"
-#elif defined(__GNUC__)
+    #ifdef _WIN32
+        #pragma clang diagnostic ignored "-Wshadow-header"
+    #endif
+#elifdef __GNUC__
     #pragma GCC diagnostic push
     #pragma GCC diagnostic ignored "-Wextra-semi"
     #pragma GCC diagnostic ignored "-Wshadow"
     #pragma GCC diagnostic ignored "-Wsign-compare"
-#elif defined(_MSC_VER)
+#elifdef _MSC_VER
     #pragma warning(push)
+    #pragma warning(disable: 4127)  // conditional expression is constant
     #pragma warning(disable: 4702)  // unreachable code
 #endif
 
 #include <mdspan/mdarray.hpp>
 #include <mdspan/mdspan.hpp>
 
-#if defined(__clang__)
+#ifdef __clang__
     #pragma clang diagnostic pop
-#elif defined(__GNUC__)
+#elifdef __GNUC__
     #pragma GCC diagnostic pop
 #elif defined(_MSC_VER)
     #pragma warning(pop)

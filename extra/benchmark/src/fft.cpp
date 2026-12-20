@@ -45,7 +45,7 @@ auto c2c_r4(benchmark::State& state) -> void
     using Float   = typename Complex::value_type;
 
     auto const len   = static_cast<std::size_t>(state.range(0));
-    auto const order = neo::bit_log2(len) / 2UL;
+    auto const order = neo::bit_log2(len) / 2zu;
     auto const noise = neo::generate_noise_signal<Complex>(len, std::random_device{}());
 
     auto plan = Plan{neo::fft::from_order, order};
@@ -68,7 +68,7 @@ auto c2c_r4(benchmark::State& state) -> void
     }
 
     auto const items       = static_cast<int64_t>(state.iterations()) * plan.size();
-    auto const flop        = 5zu * size_t(plan.order() * 2) * items;
+    auto const flop        = 5zu * plan.order() * 2zu * items;
     state.counters["flop"] = benchmark::Counter(static_cast<double>(flop), benchmark::Counter::kIsRate);
     state.SetBytesProcessed(items * sizeof(Complex));
 }

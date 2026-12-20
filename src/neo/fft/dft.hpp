@@ -11,7 +11,7 @@
 #include <neo/math/polar.hpp>
 #include <neo/type_traits/value_type_t.hpp>
 
-#if defined(NEO_HAS_INTEL_IPP)
+#ifdef NEO_HAS_INTEL_IPP
     #include <neo/fft/backend/ipp.hpp>
 #endif
 
@@ -20,7 +20,7 @@
 
 namespace neo::fft {
 
-#if defined(NEO_HAS_INTEL_IPP)
+#ifdef NEO_HAS_INTEL_IPP
 /// \ingroup neo-fft
 template<complex Complex>
 using dft_plan = intel_ipp_dft_plan<Complex>;

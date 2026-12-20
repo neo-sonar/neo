@@ -35,7 +35,7 @@ struct apple_vdsp_fft_plan
     auto operator=(apple_vdsp_fft_plan const& other) -> apple_vdsp_fft_plan& = delete;
 
     apple_vdsp_fft_plan(apple_vdsp_fft_plan&& other) noexcept
-        : _order{std::exchange(other._order, size_type{0})}
+        : _order{std::exchange(other._order, 0zu)}
         , _size{std::exchange(other._size, 0)}
         , _plan{std::exchange(other._plan, nullptr)}
         , _input{std::move(other._input)}
@@ -44,7 +44,7 @@ struct apple_vdsp_fft_plan
 
     auto operator=(apple_vdsp_fft_plan&& other) noexcept -> apple_vdsp_fft_plan&
     {
-        _order  = std::exchange(other._order, size_type{0});
+        _order  = std::exchange(other._order, 0zu);
         _size   = std::exchange(other._size, 0);
         _plan   = std::exchange(other._plan, nullptr);
         _input  = std::move(other._input);
@@ -52,7 +52,7 @@ struct apple_vdsp_fft_plan
         return *this;
     }
 
-    [[nodiscard]] static constexpr auto max_order() noexcept -> size_type { return size_type{27}; }
+    [[nodiscard]] static constexpr auto max_order() noexcept -> size_type { return 27zu; }
 
     [[nodiscard]] static constexpr auto max_size() noexcept -> size_type { return neo::ipow<2zu>(max_order()); }
 
@@ -161,7 +161,7 @@ struct apple_vdsp_split_fft_plan
     auto operator=(apple_vdsp_split_fft_plan const& other) -> apple_vdsp_split_fft_plan& = delete;
 
     apple_vdsp_split_fft_plan(apple_vdsp_split_fft_plan&& other) noexcept
-        : _order{std::exchange(other._order, size_type{0})}
+        : _order{std::exchange(other._order, 0zu)}
         , _size{std::exchange(other._size, 0)}
         , _plan{std::exchange(other._plan, nullptr)}
         , _input{std::move(other._input)}
@@ -170,7 +170,7 @@ struct apple_vdsp_split_fft_plan
 
     auto operator=(apple_vdsp_split_fft_plan&& other) noexcept -> apple_vdsp_split_fft_plan&
     {
-        _order  = std::exchange(other._order, size_type{0});
+        _order  = std::exchange(other._order, 0zu);
         _size   = std::exchange(other._size, 0);
         _plan   = std::exchange(other._plan, nullptr);
         _input  = std::move(other._input);

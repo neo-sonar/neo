@@ -27,13 +27,13 @@ struct c2c_stockham_dif2r_plan
 
     c2c_stockham_dif2r_plan(from_order_tag /*tag*/, size_type order) : _order{order} {}
 
-    [[nodiscard]] static constexpr auto max_order() noexcept -> size_type { return size_type{20}; }
+    [[nodiscard]] static constexpr auto max_order() noexcept -> size_type { return 20zu; }
 
-    [[nodiscard]] static constexpr auto max_size() noexcept -> size_type { return ipow<size_type(2)>(max_order()); }
+    [[nodiscard]] static constexpr auto max_size() noexcept -> size_type { return ipow<2zu>(max_order()); }
 
     [[nodiscard]] auto order() const noexcept -> size_type { return _order; }
 
-    [[nodiscard]] auto size() const noexcept -> size_type { return ipow<size_type(2)>(order()); }
+    [[nodiscard]] auto size() const noexcept -> size_type { return ipow<2zu>(order()); }
 
     template<inout_vector_of<Complex> Vec>
     auto operator()(Vec x, direction dir) noexcept -> void
@@ -132,13 +132,13 @@ struct c2c_stockham_dif2i_plan
 
     c2c_stockham_dif2i_plan(from_order_tag /*tag*/, size_type order) : _order{order} {}
 
-    [[nodiscard]] static constexpr auto max_order() noexcept -> size_type { return size_type{20}; }
+    [[nodiscard]] static constexpr auto max_order() noexcept -> size_type { return 20zu; }
 
-    [[nodiscard]] static constexpr auto max_size() noexcept -> size_type { return ipow<size_type(2)>(max_order()); }
+    [[nodiscard]] static constexpr auto max_size() noexcept -> size_type { return ipow<2zu>(max_order()); }
 
     [[nodiscard]] auto order() const noexcept -> size_type { return _order; }
 
-    [[nodiscard]] auto size() const noexcept -> size_type { return ipow<size_type(2)>(order()); }
+    [[nodiscard]] auto size() const noexcept -> size_type { return ipow<2zu>(order()); }
 
     template<inout_vector_of<Complex> Vec>
     auto operator()(Vec x, direction dir) noexcept -> void

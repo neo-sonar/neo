@@ -42,7 +42,7 @@ struct intel_mkl_fft_plan
     intel_mkl_fft_plan(intel_mkl_fft_plan&& other)                    = default;
     auto operator=(intel_mkl_fft_plan&& other) -> intel_mkl_fft_plan& = default;
 
-    [[nodiscard]] static constexpr auto max_order() noexcept -> size_type { return size_type{27}; }
+    [[nodiscard]] static constexpr auto max_order() noexcept -> size_type { return 27zu; }
 
     [[nodiscard]] static constexpr auto max_size() noexcept -> size_type { return neo::ipow<2zu>(max_order()); }
 
@@ -90,7 +90,7 @@ private:
         static constexpr auto const dimensions = 1;
 
         auto* handle   = DFTI_DESCRIPTOR_HANDLE{};
-        auto const len = ipow<size_type(2)>(order);
+        auto const len = ipow<2zu>(order);
 
         DftiCreateDescriptor(&handle, precision, domain, dimensions, len);
         DftiSetValue(handle, DFTI_PLACEMENT, DFTI_INPLACE);

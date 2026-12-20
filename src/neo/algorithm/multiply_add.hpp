@@ -42,7 +42,7 @@ auto multiply_add(
     auto const inc      = reg::size;
     auto const vec_size = size - (size % inc);
 
-    for (auto i = std::size_t(0); i < vec_size; i += inc) {
+    for (auto i = 0zu; i < vec_size; i += inc) {
         auto const xre = reg::loadu(&x_real[i]);
         auto const xim = reg::loadu(&x_imag[i]);
         auto const yre = reg::loadu(&y_real[i]);
@@ -219,7 +219,7 @@ auto multiply_add(
     auto const inc      = batch_type::size;
     auto const vec_size = size - size % inc;
 
-    for (auto i = std::size_t(0); i < vec_size; i += inc) {
+    for (auto i = 0zu; i < vec_size; i += inc) {
         auto const x_vec   = batch_type::load_unaligned(&x[i]);
         auto const y_vec   = batch_type::load_unaligned(&y[i]);
         auto const z_vec   = batch_type::load_unaligned(&z[i]);
@@ -252,7 +252,7 @@ auto multiply_add(
     auto const inc      = batch_type::size;
     auto const vec_size = size - size % inc;
 
-    for (auto i = std::size_t(0); i < vec_size; i += inc) {
+    for (auto i = 0zu; i < vec_size; i += inc) {
         auto const xre = batch_type::load_unaligned(&x_real[i]);
         auto const xim = batch_type::load_unaligned(&x_imag[i]);
         auto const yre = batch_type::load_unaligned(&y_real[i]);

@@ -30,11 +30,11 @@ struct c2c_stockham_dif8_plan
 
     [[nodiscard]] static constexpr auto max_order() noexcept -> size_type { return size_type{9}; }
 
-    [[nodiscard]] static constexpr auto max_size() noexcept -> size_type { return ipow<size_type(8)>(max_order()); }
+    [[nodiscard]] static constexpr auto max_size() noexcept -> size_type { return ipow<8zu>(max_order()); }
 
     [[nodiscard]] auto order() const noexcept -> size_type { return _order; }
 
-    [[nodiscard]] auto size() const noexcept -> size_type { return ipow<size_type(8)>(order()); }
+    [[nodiscard]] auto size() const noexcept -> size_type { return ipow<8zu>(order()); }
 
     template<inout_vector_of<Complex> Vec>
     auto operator()(Vec x, direction dir) noexcept -> void

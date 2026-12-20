@@ -25,11 +25,11 @@ struct c2c_dif5_plan
 
     [[nodiscard]] static constexpr auto max_order() noexcept -> size_type { return size_type{11}; }
 
-    [[nodiscard]] static constexpr auto max_size() noexcept -> size_type { return ipow<size_type(5)>(max_order()); }
+    [[nodiscard]] static constexpr auto max_size() noexcept -> size_type { return ipow<5zu>(max_order()); }
 
     [[nodiscard]] auto order() const noexcept -> size_type { return _order; }
 
-    [[nodiscard]] auto size() const noexcept -> size_type { return ipow<size_type(5)>(order()); }
+    [[nodiscard]] auto size() const noexcept -> size_type { return ipow<5zu>(order()); }
 
     template<inout_vector Vec>
         requires std::same_as<typename Vec::value_type, Complex>

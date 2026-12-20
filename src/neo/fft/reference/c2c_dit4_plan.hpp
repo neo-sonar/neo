@@ -24,11 +24,11 @@ struct c2c_radix4_plan
 
     [[nodiscard]] static constexpr auto max_order() noexcept -> size_type { return size_type{11}; }
 
-    [[nodiscard]] static constexpr auto max_size() noexcept -> size_type { return ipow<size_type(4)>(max_order()); }
+    [[nodiscard]] static constexpr auto max_size() noexcept -> size_type { return ipow<4zu>(max_order()); }
 
     [[nodiscard]] auto order() const noexcept -> size_type { return _order; }
 
-    [[nodiscard]] auto size() const noexcept -> size_type { return ipow<size_type(4)>(order()); }
+    [[nodiscard]] auto size() const noexcept -> size_type { return ipow<4zu>(order()); }
 
     template<inout_vector_of<Complex> Vec>
     auto operator()(Vec x, direction dir) noexcept -> void

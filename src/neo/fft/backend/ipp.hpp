@@ -188,7 +188,7 @@ private:
     {
         using complex_type                     = ::Ipp32fc;
         using handle_type                      = ::IppsFFTSpec_C_32fc;
-        static constexpr auto max_order        = size_type{28};
+        static constexpr auto max_order        = 28zu;
         static constexpr auto get_size         = ::ippsFFTGetSize_C_32fc;
         static constexpr auto init             = ::ippsFFTInit_C_32fc;
         static constexpr auto forward_copy     = ::ippsFFTFwd_CToC_32fc;
@@ -201,7 +201,7 @@ private:
     {
         using complex_type                     = ::Ipp64fc;
         using handle_type                      = ::IppsFFTSpec_C_64fc;
-        static constexpr auto max_order        = size_type{27};
+        static constexpr auto max_order        = 27zu;
         static constexpr auto get_size         = ::ippsFFTGetSize_C_64fc;
         static constexpr auto init             = ::ippsFFTInit_C_64fc;
         static constexpr auto forward_copy     = ::ippsFFTFwd_CToC_64fc;

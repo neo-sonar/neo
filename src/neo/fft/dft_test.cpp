@@ -22,7 +22,7 @@ auto test_dft_plan()
     using Float   = typename Complex::value_type;
 
     auto const max_size = sizeof(Float) == 8 ? 512 : 128;
-    auto const size     = GENERATE(range(std::size_t(2), std::size_t(max_size)));
+    auto const size     = GENERATE(range(2zu, std::size_t(max_size)));
     CAPTURE(size);
 
     auto plan = Plan{size};

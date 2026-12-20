@@ -37,7 +37,7 @@ struct simd_fft_plan
 
     simd_fft_plan(neo::fft::from_order_tag /*tag*/, size_type order) : _order{order} {}
 
-    [[nodiscard]] static constexpr auto max_order() noexcept -> size_type { return size_type{27}; }
+    [[nodiscard]] static constexpr auto max_order() noexcept -> size_type { return 27zu; }
 
     [[nodiscard]] static constexpr auto max_size() noexcept -> size_type { return neo::ipow<2zu>(max_order()); }
 

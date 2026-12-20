@@ -76,8 +76,8 @@ struct stft_plan
             num_bins,
         };
 
-        for (auto ch_idx = std::size_t(0); ch_idx < num_channels; ++ch_idx) {
-            for (auto frame_idx = std::size_t(0); frame_idx < num_frames; ++frame_idx) {
+        for (auto ch_idx = 0zu; ch_idx < num_channels; ++ch_idx) {
+            for (auto frame_idx = 0zu; frame_idx < num_frames; ++frame_idx) {
                 auto const sample_idx  = frame_idx * frame_len - frame_idx * overlap;
                 auto const num_samples = std::min(signal_len - sample_idx, frame_len);
 

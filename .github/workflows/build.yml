@@ -212,7 +212,7 @@ jobs:
       - name: Coverage report
         if: contains(matrix.name, 'Coverage')
         run: >
-          grcov "build/raw" 
+          grcov "build/raw"
           -s .
           --binary-path "build/test/neo-tests"
           --llvm-path /usr/lib/llvm-${{ matrix.clang_version }}/bin

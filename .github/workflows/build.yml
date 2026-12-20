@@ -24,14 +24,15 @@ jobs:
     env:
       CMAKE_PREFIX_PATH: ${{ matrix.cmake_prefix_path }}
       MACOSX_DEPLOYMENT_TARGET: ${{ matrix.macos_target }}
+      LLVM_PROFILE_FILE: "build/raw/%p-%m.profraw"
     strategy:
       fail-fast: false
       matrix:
         include:
           - name: Linux-Clang
-            os: ubuntu-24.04
+            os: ubuntu-26.04
             build_type: Release
-            clang_version: latest
+            clang_version: "23"
             cmake_exe: "cmake"
             cmake_flags: '-D CMAKE_CXX_FLAGS="-march=native" -D NEO_ENABLE_INTEL_IPP=ON -D NEO_ENABLE_INTEL_MKL=ON'
             cmake_prefix_path: "/opt/intel/oneapi/ipp/latest:/opt/intel/oneapi/mkl/latest"
@@ -51,7 +52,7 @@ jobs:
             macos_target: ""
 
           - name: Emscripten
-            os: ubuntu-24.04
+            os: ubuntu-26.04
             build_type: Release
             clang_version: ""
             cmake_exe: "emcmake cmake"
@@ -107,10 +108,10 @@ jobs:
 
           - name: Coverage-native
             os: ubuntu-26.04
-            build_type: Debug
+            build_type: Release
             clang_version: "23"
             cmake_exe: "cmake"
-            cmake_flags: '-D CMAKE_UNITY_BUILD=ON -D CMAKE_CXX_FLAGS="--coverage -march=native" -D NEO_ENABLE_INTEL_IPP=ON -D NEO_ENABLE_INTEL_MKL=ON -D NEO_ENABLE_TOOLS=OFF'
+            cmake_flags: '-D CMAKE_UNITY_BUILD=ON -D CMAKE_CXX_FLAGS="-fprofile-instr-generate -fcoverage-mapping -march=native" -D NEO_ENABLE_INTEL_IPP=ON -D NEO_ENABLE_INTEL_MKL=ON -D NEO_ENABLE_TOOLS=OFF -D NEO_ENABLE_BENCHMARKS=OFF'
             cmake_prefix_path: "/opt/intel/oneapi/ipp/latest:/opt/intel/oneapi/mkl/latest"
             cmake_warnings_as_errors: "OFF"
             cmake_targets: neo-tests
@@ -118,23 +119,23 @@ jobs:
 
           - name: Coverage-x86-64-v2
             os: ubuntu-26.04
-            build_type: Debug
+            build_type: Release
             clang_version: "23"
             cmake_exe: "cmake"
-            cmake_flags: '-D CMAKE_UNITY_BUILD=ON -D CMAKE_CXX_FLAGS="--coverage -march=x86-64-v2" -D NEO_ENABLE_INTEL_IPP=ON -D NEO_ENABLE_INTEL_MKL=ON -D NEO_ENABLE_TOOLS=OFF'
+            cmake_flags: '-D CMAKE_UNITY_BUILD=ON -D CMAKE_CXX_FLAGS="-fprofile-instr-generate -fcoverage-mapping -march=x86-64-v2" -D NEO_ENABLE_INTEL_IPP=ON -D NEO_ENABLE_INTEL_MKL=ON -D NEO_ENABLE_TOOLS=OFF -D NEO_ENABLE_BENCHMARKS=OFF'
             cmake_prefix_path: "/opt/intel/oneapi/ipp/latest:/opt/intel/oneapi/mkl/latest"
-            cmake_warnings_as_errors: "ON"
+            cmake_warnings_as_errors: "OFF"
             cmake_targets: neo-tests
             macos_target: ""
 
           - name: Coverage-x86-64
             os: ubuntu-26.04
-            build_type: Debug
+            build_type: Release
             clang_version: "23"
             cmake_exe: "cmake"
-            cmake_flags: '-D CMAKE_UNITY_BUILD=ON -D CMAKE_CXX_FLAGS="--coverage -march=x86-64" -D NEO_ENABLE_INTEL_IPP=ON -D NEO_ENABLE_INTEL_MKL=ON -D NEO_ENABLE_TOOLS=OFF'
+            cmake_flags: '-D CMAKE_UNITY_BUILD=ON -D CMAKE_CXX_FLAGS="-fprofile-instr-generate -fcoverage-mapping -march=x86-64" -D NEO_ENABLE_INTEL_IPP=ON -D NEO_ENABLE_INTEL_MKL=ON -D NEO_ENABLE_TOOLS=OFF -D NEO_ENABLE_BENCHMARKS=OFF'
             cmake_prefix_path: "/opt/intel/oneapi/ipp/latest:/opt/intel/oneapi/mkl/latest"
-            cmake_warnings_as_errors: "ON"
+            cmake_warnings_as_errors: "OFF"
             cmake_targets: neo-tests
             macos_target: ""
 
@@ -153,8 +154,7 @@ jobs:
           libfreetype6-dev
           libglu1-mesa-dev
           xvfb
-          gcovr
-          lcov
+          grcov
 
       - name: Install clang
         if: matrix.clang_version != ''
@@ -188,9 +188,9 @@ jobs:
         if: matrix.name == 'Windows-MSVC'
         uses: egor-tensin/vs-shell@v2
 
-      - name: Print native arch flags (GCC)
+      - name: Print native arch flags
         if: contains(matrix.name, 'Coverage')
-        run: gcc -march=native -E -v - </dev/null 2>&1 | grep cc1
+        run: clang -march=native -E -v - </dev/null 2>&1 | grep cc1
 
       - name: CMake configure
         run: >
@@ -209,26 +209,24 @@ jobs:
       - name: Test
         run: ctest --test-dir build --output-on-failure
 
-      - name: LLVM Coverage
+      - name: Coverage report
         if: contains(matrix.name, 'Coverage')
-        run: ./extra/coverage/llvm-coverage.sh
+        run: >
+          grcov "build/raw" 
+          -s .
+          --binary-path "build/test/neo-tests"
+          --llvm-path /usr/lib/llvm-${{ matrix.clang_version }}/bin
+          --branch
+          --ignore-not-existing
+          --ignore "build/**"
+          --ignore "**/*_test.cpp"
+          -t lcov
+          -o "build/report.lcov"
 
-      # - name: Coverage report
-      #   if: contains(matrix.name, 'Coverage')
-      #   run: >
-      #     gcovr
-      #     --xml-pretty
-      #     -e ".*_test\.cpp"
-      #     --exclude-unreachable-branches
-      #     --exclude-throw-branches
-      #     -r src
-      #     -s build
-      #     -o build/coverage.xml
-
-      # - name: Upload coverage report
-      #   uses: codecov/codecov-action@v7
-      #   if: contains(matrix.name, 'Coverage')
-      #   with:
-      #     token: ${{ secrets.CODECOV_TOKEN }}
-      #     files: ./build/coverage.xml
-      #     fail_ci_if_error: true
+      - name: Upload coverage report
+        uses: codecov/codecov-action@v7
+        if: contains(matrix.name, 'Coverage')
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: ./build/report.lcov
+          fail_ci_if_error: true

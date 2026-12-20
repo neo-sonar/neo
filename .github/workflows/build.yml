@@ -40,7 +40,7 @@ jobs:
             macos_target: ""
 
           - name: Linux-GCC
-            os: ubuntu-24.04
+            os: ubuntu-26.04
             build_type: Debug
             clang_version: ""
             cmake_exe: "cmake"
@@ -106,7 +106,7 @@ jobs:
             macos_target: ""
 
           - name: Coverage-native
-            os: ubuntu-24.04
+            os: ubuntu-26.04
             build_type: Debug
             clang_version: ""
             cmake_exe: "cmake"
@@ -117,7 +117,7 @@ jobs:
             macos_target: ""
 
           - name: Coverage-x86-64-v2
-            os: ubuntu-24.04
+            os: ubuntu-26.04
             build_type: Debug
             clang_version: ""
             cmake_exe: "cmake"
@@ -128,7 +128,7 @@ jobs:
             macos_target: ""
 
           - name: Coverage-x86-64
-            os: ubuntu-24.04
+            os: ubuntu-26.04
             build_type: Debug
             clang_version: ""
             cmake_exe: "cmake"

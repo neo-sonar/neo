@@ -43,6 +43,7 @@ elseif(CMAKE_CXX_COMPILER_ID MATCHES "AppleClang|Clang")
             "-Weverything"
             "-Wno-unknown-warning-option"
 
+            "-Wno-allocator-wrappers"
             "-Wno-c++20-compat"
             "-Wno-c++98-compat-pedantic"
             "-Wno-c2y-extensions"

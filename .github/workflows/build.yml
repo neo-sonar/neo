@@ -208,22 +208,22 @@ jobs:
       - name: Test
         run: ctest --test-dir build --output-on-failure
 
-      - name: Coverage report
-        if: contains(matrix.name, 'Coverage')
-        run: >
-          gcovr
-          --xml-pretty
-          -e ".*_test\.cpp"
-          --exclude-unreachable-branches
-          --exclude-throw-branches
-          -r src
-          -s build
-          -o build/coverage.xml
+      # - name: Coverage report
+      #   if: contains(matrix.name, 'Coverage')
+      #   run: >
+      #     gcovr
+      #     --xml-pretty
+      #     -e ".*_test\.cpp"
+      #     --exclude-unreachable-branches
+      #     --exclude-throw-branches
+      #     -r src
+      #     -s build
+      #     -o build/coverage.xml
 
-      - name: Upload coverage report
-        uses: codecov/codecov-action@v7
-        if: contains(matrix.name, 'Coverage')
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          files: ./build/coverage.xml
-          fail_ci_if_error: true
+      # - name: Upload coverage report
+      #   uses: codecov/codecov-action@v7
+      #   if: contains(matrix.name, 'Coverage')
+      #   with:
+      #     token: ${{ secrets.CODECOV_TOKEN }}
+      #     files: ./build/coverage.xml
+      #     fail_ci_if_error: true

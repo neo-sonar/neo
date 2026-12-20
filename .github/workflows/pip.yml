@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        platform: [macos-latest, ubuntu-24.04, windows-latest]
+        platform: [macos-15-intel, ubuntu-24.04, windows-2022]
         python-version: ["3.9", "3.13", "pypy-3.10", "pypy-3.11"]
     steps:
       - uses: actions/checkout@v7
